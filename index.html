@@ -3,763 +3,258 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#1e1b18" />
-  <title>MagliaLab - Assistente Lavoro ai Ferri</title>
-  <p style="text-align: center; font-size: 0.8rem; color: var(--muted);">by Padovan</p>
+  <meta name="theme-color" content="#161412" />
+  <title>MagliaLab - by Padovan</title>
   <style>
     :root {
-      --bg: #161412;
-      --card: #221f1c;
-      --card-alt: #2b2723;
-      --accent: #e07a5f;
-      --accent-hover: #eb8c73;
-      --secondary: #81b29a;
-      --text: #f4f1de;
-      --muted: #a8a29e;
-      --border: #38332e;
-      --danger: #d9534f;
-      --radius: 16px;
+      --bg: #161412; --card: #221f1c; --card-alt: #2b2723;
+      --accent: #e07a5f; --accent-hover: #eb8c73; --secondary: #81b29a;
+      --text: #f4f1de; --muted: #a8a29e; --border: #38332e; --radius: 16px;
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 84px;
-      line-height: 1.4;
-    }
-
-    header {
-      background: var(--card);
-      padding: 14px 16px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    header h1 {
-      margin: 0;
-      font-size: 1.15rem;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .wake-btn {
-      background: var(--card-alt);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 10px;
-      border-radius: 20px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .wake-btn.active {
-      background: rgba(129, 178, 154, 0.2);
-      color: var(--secondary);
-      border-color: var(--secondary);
-    }
-
-    main {
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .section {
-      display: none;
-    }
-
-    .section.active {
-      display: block;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-bottom: 16px;
-    }
-
-    .card h2 {
-      margin: 0 0 12px 0;
-      font-size: 1rem;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-    }
-
-    /* Project selector bar */
-    .project-bar {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    select, input, textarea {
-      width: 100%;
-      background: var(--card-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
-      font-family: inherit;
-    }
-
-    select:focus, input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 10px;
-      padding: 10px 14px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: var(--card-alt);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: rgba(217, 83, 79, 0.15);
-      color: var(--danger);
-      border: 1px solid var(--danger);
-    }
-
-    /* Big Row Counter */
-    .counter-display {
-      text-align: center;
-      padding: 10px 0 16px 0;
-    }
-
-    .counter-label {
-      font-size: 0.85rem;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .counter-number {
-      font-size: 4.5rem;
-      font-weight: 800;
-      line-height: 1.05;
-      margin: 6px 0;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .target-badge {
-      display: inline-block;
-      background: var(--card-alt);
-      padding: 4px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      color: var(--secondary);
-    }
-
-    .big-plus-btn {
-      width: 100%;
-      height: 88px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      border-radius: 18px;
-      font-size: 1.6rem;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 6px 18px rgba(224, 122, 95, 0.25);
-      margin-bottom: 12px;
-    }
-
-    .big-plus-btn:active {
-      background: var(--accent-hover);
-      transform: scale(0.99);
-    }
-
-    .counter-controls {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Sub-counter (Motivo / Ripetizioni) */
-    .sub-counter {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: var(--card-alt);
-      padding: 12px 14px;
-      border-radius: 12px;
-      margin-top: 12px;
-    }
-
-    .sub-counter-val {
-      font-size: 1.6rem;
-      font-weight: 700;
-      color: var(--secondary);
-      min-width: 48px;
-      text-align: center;
-    }
-
-    .mini-btn {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--text);
-      font-size: 1.2rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Calculators */
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    label {
-      display: block;
-      font-size: 0.82rem;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .result-box {
-      background: var(--card-alt);
-      border-left: 4px solid var(--secondary);
-      padding: 12px;
-      border-radius: 8px;
-      margin-top: 12px;
-      font-size: 0.95rem;
-    }
-
-    /* Bottom Navigation */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--card);
-      border-top: 1px solid var(--border);
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      height: 68px;
-      z-index: 30;
-    }
-
-    nav button {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 0.8rem;
-      font-weight: 600;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      cursor: pointer;
-    }
-
-    nav button.active {
-      color: var(--accent);
-    }
-
-    nav button span.icon {
-      font-size: 1.3rem;
-    }
-
-    .privacy-note {
-      font-size: 0.78rem;
-      color: var(--muted);
-      text-align: center;
-      margin-top: 12px;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 85px; }
+    header { background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
+    .brand h1 { margin: 0; font-size: 1.25rem; }
+    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
+    button { border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
+    .btn-wake { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-size: 0.8rem; }
+    .btn-wake.active { background: var(--secondary); color: #161412; }
+    main { padding: 16px; max-width: 600px; margin: 0 auto; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
+    .card h2 { margin: 0 0 12px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
+    .big-num { font-size: 4.5rem; font-weight: 800; text-align: center; line-height: 1; margin: 10px 0; }
+    .btn-main { width: 100%; background: var(--accent); color: #161412; font-size: 1.5rem; padding: 20px; border-radius: 16px; margin-bottom: 10px; }
+    .row { display: flex; gap: 10px; }
+    .btn-sub { flex: 1; background: var(--card-alt); color: var(--text); border: 1px solid var(--border); padding: 12px; font-size: 0.95rem; }
+    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 8px 0 4px; }
+    input, textarea, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.95rem; font-family: inherit; }
+    .result-box { background: var(--card-alt); border-left: 4px solid var(--secondary); padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.9rem; line-height: 1.4; }
+    .chart-wrap { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; background: #fff; }
+    .chart-wrap img { width: 100%; display: block; }
+    .row-guide { position: absolute; left: 0; right: 0; height: 18px; background: rgba(224, 122, 95, 0.45); border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); pointer-events: none; transition: bottom 0.2s; }
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding: 8px 0 14px; }
+    nav button { flex: 1; background: none; color: var(--muted); font-size: 0.85rem; padding: 6px; }
+    nav button.active { color: var(--accent); }
+    .tab { display: none; }
+    .tab.active { display: block; }
   </style>
 </head>
 <body>
-
   <header>
-    <h1>🧶 MagliaLab</h1>
-    <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()">☀️ Schermo: Normale</button>
+    <div class="brand">
+      <h1>🧶 MagliaLab</h1>
+      <p>by Padovan</p>
+    </div>
+    <button id="wakeBtn" class="btn-wake" onclick="toggleWake()">☀️ Schermo: Normale</button>
   </header>
 
   <main>
-    <!-- Selettore Progetto Sempre Visibile -->
-    <div class="project-bar">
-      <select id="projectSelect" onchange="switchProject()"></select>
-      <button class="btn" onclick="createNewProject()">+ Nuovo</button>
-    </div>
-
-    <!-- TAB 1: CONTAGIRI -->
-    <section id="tab-counter" class="section active">
+    <!-- TAB 1: CONTAGIRI & SCHEMA -->
+    <section id="tab-counter" class="tab active">
       <div class="card">
-        <div class="counter-display">
-          <div class="counter-label">Ferro Attuale</div>
-          <div id="mainRowCount" class="counter-number">0</div>
-          <div id="targetDisplay" class="target-badge">Nessun obiettivo impostato</div>
+        <div class="row">
+          <select id="projSelect" onchange="switchProject()"></select>
+          <button class="btn-sub" style="flex:0 0 auto;background:var(--accent);color:#161412;" onclick="newProject()">+ Nuovo</button>
         </div>
-
-        <button class="big-plus-btn" onclick="changeMainRow(1)">+ 1 FERRO</button>
-
-        <div class="counter-controls">
-          <button class="btn btn-secondary" onclick="changeMainRow(-1)">↩️ -1 Annulla</button>
-          <button class="btn btn-secondary" onclick="setRowTarget()">🎯 Obiettivo Ferri</button>
-        </div>
-
-        <div class="sub-counter">
-          <div>
-            <div style="font-weight:600;">Ripetizioni Motivo</div>
-            <div style="font-size:0.8rem; color:var(--muted);">Es. trecce, calati o giri schema</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button class="mini-btn" onclick="changeSubRow(-1)">−</button>
-            <div id="subRowCount" class="sub-counter-val">0</div>
-            <button class="mini-btn" onclick="changeSubRow(1)">+</button>
-          </div>
-        </div>
-
-        <div style="margin-top:12px; text-align:right;">
-          <button class="btn btn-danger" style="font-size:0.8rem; padding:6px 10px;" onclick="resetCounters()">Azzera contatori progetto</button>
+        <div class="big-num" id="rowCount">0</div>
+        <div id="repeatInfo" style="text-align:center;color:var(--secondary);font-size:0.9rem;margin-bottom:10px;"></div>
+        <button class="btn-main" onclick="addRow(1)">+ 1 FERRO</button>
+        <div class="row">
+          <button class="btn-sub" onclick="addRow(-1)">↩️ -1 Annulla</button>
+          <button class="btn-sub" onclick="setRepeat()">🔁 Ripeti Motivo</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>Note Rapide Progetto</h2>
-        <div class="grid-2">
-          <div>
-            <label>Numero Ferri (mm)</label>
-            <input type="text" id="needleSize" placeholder="Es. 4.5 mm" oninput="saveProjectDetails()" />
-          </div>
-          <div>
-            <label>Filato / Lotto</label>
-            <input type="text" id="yarnInfo" placeholder="Es. Lana Merino - Lotto 12" oninput="saveProjectDetails()" />
-          </div>
+        <h2>📐 Guida Schema a Quadretti</h2>
+        <label>Carica screenshot dello schema (da rivista / Google Lens)</label>
+        <input type="file" accept="image/*" onchange="loadChartImg(event)" />
+        <div class="row">
+          <div><label>Ferri totali schema</label><input type="number" id="chartRows" value="18" oninput="saveProject()" /></div>
+          <div><label>Offset altezza (%)</label><input type="number" id="chartOffset" value="4" oninput="saveProject()" /></div>
         </div>
-        <label>Appunti di lavorazione</label>
-        <textarea id="projectNotes" rows="3" placeholder="Es. Avviate 84 maglie, coste 2/2 per 12 ferri..." oninput="saveProjectDetails()"></textarea>
-      </div>
-    </section>
-
-    <!-- TAB 2: CALCOLATORI -->
-    <section id="tab-calc" class="section">
-      <div class="card">
-        <h2>1. Calcolatore Campione (10x10 cm)</h2>
-        <div class="grid-2">
-          <div>
-            <label>Maglie in 10 cm</label>
-            <input type="number" id="gaugeStitches" placeholder="Es. 22" oninput="calcGauge()" />
-          </div>
-          <div>
-            <label>Ferri in 10 cm</label>
-            <input type="number" id="gaugeRows" placeholder="Es. 30" oninput="calcGauge()" />
-          </div>
-        </div>
-        <div class="grid-2">
-          <div>
-            <label>Larghezza voluta (cm)</label>
-            <input type="number" id="targetWidth" placeholder="Es. 48" oninput="calcGauge()" />
-          </div>
-          <div>
-            <label>Altezza voluta (cm)</label>
-            <input type="number" id="targetHeight" placeholder="Es. 55" oninput="calcGauge()" />
-          </div>
-        </div>
-        <div id="gaugeResult" class="result-box">
-          Inserisci i dati del campione per calcolare maglie da avviare e ferri totali.
-        </div>
-      </div>
-
-      <div class="card">
-        <h2>2. Distribuzione Aumenti / Diminuzioni</h2>
-        <div class="grid-2">
-          <div>
-            <label>Maglie attuali</label>
-            <input type="number" id="currentSts" placeholder="Es. 96" oninput="calcShaping()" />
-          </div>
-          <div>
-            <label>Maglie finali desiderate</label>
-            <input type="number" id="finalSts" placeholder="Es. 80" oninput="calcShaping()" />
-          </div>
-        </div>
-        <div>
-          <label>Su quanti ferri distribuirli</label>
-          <input type="number" id="shapingRows" placeholder="Es. 64" oninput="calcShaping()" />
-        </div>
-        <div id="shapingResult" class="result-box">
-          Inserisci maglie iniziali, finali e ferri disponibili per ottenere la cadenza esatta.
+        <div id="chartContainer" class="chart-wrap" style="display:none;">
+          <img id="chartImg" alt="Schema" />
+          <div id="rowGuide" class="row-guide" style="bottom:4%;"></div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: ARCHIVIO & BACKUP -->
-    <section id="tab-projects" class="section">
+    <!-- TAB 2: CAMPIONE & IMPORTA RIVISTA -->
+    <section id="tab-calc" class="tab">
       <div class="card">
-        <h2>Gestione Progetto Corrente</h2>
-        <label>Nome del lavoro</label>
-        <input type="text" id="projectNameInput" oninput="renameCurrentProject()" />
-        <div style="margin-top:12px; display:flex; gap:10px;">
-          <button class="btn btn-danger" onclick="deleteCurrentProject()">🗑️ Elimina Progetto</button>
-        </div>
+        <h2>📷 Importa da Rivista (Google Lens)</h2>
+        <label>Incolla il testo copiato dalla pagina della rivista</label>
+        <textarea id="lensText" rows="3" placeholder="Es. g 900 filato... ferri n. 15... cm 10 x 10 = 7 m. e 10 f. ripetere 18 ferri"></textarea>
+        <button class="btn-sub" style="width:100%;margin-top:8px;background:var(--secondary);color:#161412;" onclick="parseMagazine()">Estrai Dati Automaticamente</button>
+        <div id="parseOut" class="result-box" style="display:none;"></div>
       </div>
 
       <div class="card">
-        <h2>Backup Locale Sicuro (JSON)</h2>
-        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
-          Tutti i tuoi lavori sono salvati solo nella memoria di questo browser. Esporta un file di backup per conservarli o spostarli su un altro dispositivo.
-        </p>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn btn-secondary" onclick="exportBackup()">⬇️ Esporta Backup</button>
-          <label class="btn btn-secondary" style="margin:0; cursor:pointer;">
-            ⬆️ Importa Backup
-            <input type="file" accept=".json" style="display:none;" onchange="importBackup(event)" />
-          </label>
+        <h2>📏 Scheda Campione (10x10 cm) & Lavaggio</h2>
+        <div class="row">
+          <div><label>Maglie in 10 cm</label><input type="number" id="gSts" value="20" oninput="calcGauge()" /></div>
+          <div><label>Ferri in 10 cm</label><input type="number" id="gRows" value="28" oninput="calcGauge()" /></div>
         </div>
+        <div class="row">
+          <div><label>Larghezza voluta (cm)</label><input type="number" id="tWidth" value="50" oninput="calcGauge()" /></div>
+          <div><label>Altezza voluta (cm)</label><input type="number" id="tHeight" value="60" oninput="calcGauge()" /></div>
+        </div>
+        <div class="row">
+          <div><label>Campione schema (m.)</label><input type="number" id="patSts" placeholder="Opzionale" oninput="calcGauge()" /></div>
+          <div><label>Misura post-lavaggio (cm)</label><input type="number" id="washCm" value="10" step="0.5" oninput="calcGauge()" /></div>
+        </div>
+        <div id="gaugeResult" class="result-box"></div>
       </div>
+    </section>
 
-      <div class="privacy-note">
-        🔒 Privacy garantita: zero server esterni, zero tracciamento, dati 100% locali.
+    <!-- TAB 3: PROGETTI & BACKUP -->
+    <section id="tab-proj" class="tab">
+      <div class="card">
+        <h2>📝 Note & Occorrente Progetto</h2>
+        <label>Nome Lavoro</label><input type="text" id="projName" oninput="saveProject()" />
+        <label>Filato, Ferri e Appunti</label><textarea id="projNotes" rows="5" oninput="saveProject()"></textarea>
+      </div>
+      <div class="card">
+        <h2>💾 Backup Locale (JSON)</h2>
+        <div class="row">
+          <button class="btn-sub" onclick="exportBackup()">⬇️ Esporta</button>
+          <button class="btn-sub" onclick="document.getElementById('impFile').click()">⬆️ Importa</button>
+          <input type="file" id="impFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+        </div>
       </div>
     </section>
   </main>
 
   <nav>
-    <button class="active" onclick="switchTab('counter', this)">
-      <span class="icon">🔢</span>
-      <span>Contagiri</span>
-    </button>
-    <button onclick="switchTab('calc', this)">
-      <span class="icon">📐</span>
-      <span>Calcoli</span>
-    </button>
-    <button onclick="switchTab('projects', this)">
-      <span class="icon">📁</span>
-      <span>Progetti</span>
-    </button>
+    <button class="active" onclick="showTab('counter', this)">🔢 Contagiri</button>
+    <button onclick="showTab('calc', this)">📐 Campione & Lens</button>
+    <button onclick="showTab('proj', this)">📁 Progetti</button>
   </nav>
 
   <script>
-    // Chiave isolata in localStorage per preservare i dati locali
-    const STORAGE_KEY = 'maglialab_local_data_v1';
-
-    let appState = {
-      activeId: 'proj_1',
-      projects: [
-        {
-          id: 'proj_1',
-          name: 'Maglione Inverno',
-          row: 0,
-          subRow: 0,
-          targetRow: 0,
-          needle: '',
-          yarn: '',
-          notes: ''
-        }
-      ]
+    let db = JSON.parse(localStorage.getItem('maglialab_v2')) || {
+      current: 0,
+      projects: [{ name: 'Maglione Inverno', rows: 0, repeat: 0, notes: '', chartRows: 18, chartOffset: 4, chartImg: '' }]
     };
-
     let wakeLock = null;
 
-    function loadState() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        if (saved) {
-          const parsed = JSON.parse(saved);
-          if (parsed && Array.isArray(parsed.projects) && parsed.projects.length > 0) {
-            appState = parsed;
-          }
-        }
-      } catch (e) {
-        console.warn('Errore lettura memoria locale:', e);
-      }
-      renderAll();
+    function persist() { localStorage.setItem('maglialab_v2', JSON.stringify(db)); }
+    function cur() { return db.projects[db.current]; }
+
+    function render() {
+      const sel = document.getElementById('projSelect');
+      sel.innerHTML = db.projects.map((p, i) => `<option value="${i}" ${i===db.current?'selected':''}>${p.name} (Ferro ${p.rows})</option>`).join('');
+      const p = cur();
+      document.getElementById('rowCount').textContent = p.rows;
+      document.getElementById('projName').value = p.name;
+      document.getElementById('projNotes').value = p.notes || '';
+      document.getElementById('chartRows').value = p.chartRows || 18;
+      document.getElementById('chartOffset').value = p.chartOffset || 4;
+      const rep = document.getElementById('repeatInfo');
+      if (p.repeat > 0) {
+        const mod = p.rows % p.repeat;
+        rep.textContent = `Motivo ${p.repeat} ferri: ferro ${mod === 0 && p.rows > 0 ? p.repeat : mod} di ${p.repeat}`;
+      } else rep.textContent = '';
+
+      const box = document.getElementById('chartContainer');
+      if (p.chartImg) {
+        box.style.display = 'block';
+        document.getElementById('chartImg').src = p.chartImg;
+        const tot = Math.max(1, Number(p.chartRows) || 18);
+        const step = ((p.rows % tot) / tot) * 88;
+        document.getElementById('rowGuide').style.bottom = ((Number(p.chartOffset) || 4) + step) + '%';
+      } else box.style.display = 'none';
+      calcGauge();
     }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      } catch (e) {
-        console.warn('Errore salvataggio memoria locale:', e);
-      }
+    function addRow(d) { cur().rows = Math.max(0, cur().rows + d); persist(); render(); }
+    function setRepeat() { const v = prompt('Ogni quanti ferri si ripete il motivo? (0 per togliere)', cur().repeat || 0); if (v !== null) { cur().repeat = Math.max(0, parseInt(v)||0); persist(); render(); } }
+    function switchProject() { db.current = parseInt(document.getElementById('projSelect').value); persist(); render(); }
+    function newProject() { const n = prompt('Nome nuovo progetto:'); if (n) { db.projects.push({ name: n, rows: 0, repeat: 0, notes: '', chartRows: 18, chartOffset: 4, chartImg: '' }); db.current = db.projects.length - 1; persist(); render(); } }
+    function saveProject() {
+      const p = cur();
+      p.name = document.getElementById('projName').value || 'Progetto';
+      p.notes = document.getElementById('projNotes').value;
+      p.chartRows = parseInt(document.getElementById('chartRows').value) || 18;
+      p.chartOffset = parseFloat(document.getElementById('chartOffset').value) || 4;
+      persist(); render();
     }
 
-    function getActiveProject() {
-      return appState.projects.find(p => p.id === appState.activeId) || appState.projects[0];
+    function loadChartImg(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { cur().chartImg = r.result; persist(); render(); };
+      r.readAsDataURL(f);
     }
 
-    function renderAll() {
-      const select = document.getElementById('projectSelect');
-      select.innerHTML = '';
-      appState.projects.forEach(p => {
-        const opt = document.createElement('option');
-        opt.value = p.id;
-        opt.textContent = `${p.name} (Ferro ${p.row})`;
-        if (p.id === appState.activeId) opt.selected = true;
-        select.appendChild(opt);
-      });
-
-      const proj = getActiveProject();
-      document.getElementById('mainRowCount').textContent = proj.row;
-      document.getElementById('subRowCount').textContent = proj.subRow;
-      document.getElementById('needleSize').value = proj.needle || '';
-      document.getElementById('yarnInfo').value = proj.yarn || '';
-      document.getElementById('projectNotes').value = proj.notes || '';
-      document.getElementById('projectNameInput').value = proj.name || '';
-
-      const targetBadge = document.getElementById('targetDisplay');
-      if (proj.targetRow && proj.targetRow > 0) {
-        const pct = Math.min(100, Math.round((proj.row / proj.targetRow) * 100));
-        targetBadge.textContent = `Obiettivo: ${proj.row} / ${proj.targetRow} ferri (${pct}%)`;
-      } else {
-        targetBadge.textContent = 'Nessun obiettivo impostato';
-      }
+    function parseMagazine() {
+      const txt = document.getElementById('lensText').value;
+      const mMatch = txt.match(/(\d+)\s*m\./i) || txt.match(/(\d+)\s*magli/i);
+      const fMatch = txt.match(/(\d+)\s*f\./i) || txt.match(/(\d+)\s*ferr/i);
+      const repMatch = txt.match(/(\d+)[°º]?\s*ferro:\s*ripetere/i) || txt.match(/ripetere\s*(\d+)/i);
+      const ferriNum = txt.match(/ferr[io]\s*n\.?\s*([\d,\.]+)/i);
+      let msg = [];
+      if (mMatch) { document.getElementById('gSts').value = mMatch[1]; msg.push(`Campione: ${mMatch[1]} maglie`); }
+      if (fMatch) { document.getElementById('gRows').value = fMatch[1]; msg.push(`${fMatch[1]} ferri`); }
+      if (repMatch) { cur().repeat = Math.max(1, parseInt(repMatch[1]) - 1); msg.push(`Ripetizione impostata a ${cur().repeat} ferri`); }
+      if (ferriNum) msg.push(`Ferri consigliati: n. ${ferriNum[1]}`);
+      cur().notes = (cur().notes ? cur().notes + '\n' : '') + txt.trim();
+      persist(); render();
+      const out = document.getElementById('parseOut');
+      out.style.display = 'block';
+      out.innerHTML = msg.length ? `✅ <b>Dati estratti e salvati nelle note:</b><br>${msg.join(' • ')}` : 'ℹ️ Testo salvato nelle note del progetto!';
     }
 
-    function changeMainRow(delta) {
-      const proj = getActiveProject();
-      proj.row = Math.max(0, proj.row + delta);
-      if (navigator.vibrate) navigator.vibrate(25);
-      saveState();
-      renderAll();
-    }
-
-    function changeSubRow(delta) {
-      const proj = getActiveProject();
-      proj.subRow = Math.max(0, proj.subRow + delta);
-      if (navigator.vibrate) navigator.vibrate(15);
-      saveState();
-      renderAll();
-    }
-
-    function setRowTarget() {
-      const proj = getActiveProject();
-      const val = prompt('Inserisci il numero totale di ferri da raggiungere (0 per rimuovere):', proj.targetRow || '');
-      if (val !== null) {
-        const num = parseInt(val, 10);
-        proj.targetRow = isNaN(num) || num < 0 ? 0 : num;
-        saveState();
-        renderAll();
-      }
-    }
-
-    function resetCounters() {
-      if (confirm('Vuoi azzerare il contagiri e le ripetizioni di questo progetto?')) {
-        const proj = getActiveProject();
-        proj.row = 0;
-        proj.subRow = 0;
-        saveState();
-        renderAll();
-      }
-    }
-
-    function saveProjectDetails() {
-      const proj = getActiveProject();
-      proj.needle = document.getElementById('needleSize').value;
-      proj.yarn = document.getElementById('yarnInfo').value;
-      proj.notes = document.getElementById('projectNotes').value;
-      saveState();
-    }
-
-    function createNewProject() {
-      const name = prompt('Nome del nuovo progetto (es. Sciarpa Alpaca):');
-      if (name && name.trim() !== '') {
-        const newProj = {
-          id: 'proj_' + Date.now(),
-          name: name.trim(),
-          row: 0,
-          subRow: 0,
-          targetRow: 0,
-          needle: '',
-          yarn: '',
-          notes: ''
-        };
-        appState.projects.push(newProj);
-        appState.activeId = newProj.id;
-        saveState();
-        renderAll();
-      }
-    }
-
-    function switchProject() {
-      appState.activeId = document.getElementById('projectSelect').value;
-      saveState();
-      renderAll();
-    }
-
-    function renameCurrentProject() {
-      const proj = getActiveProject();
-      const newName = document.getElementById('projectNameInput').value;
-      if (newName.trim() !== '') {
-        proj.name = newName;
-        saveState();
-        const select = document.getElementById('projectSelect');
-        select.options[select.selectedIndex].textContent = `${proj.name} (Ferro ${proj.row})`;
-      }
-    }
-
-    function deleteCurrentProject() {
-      if (appState.projects.length <= 1) {
-        alert('Deve rimanere almeno un progetto attivo.');
-        return;
-      }
-      if (confirm('Eliminare definitivamente questo progetto?')) {
-        appState.projects = appState.projects.filter(p => p.id !== appState.activeId);
-        appState.activeId = appState.projects[0].id;
-        saveState();
-        renderAll();
-      }
-    }
-
-    // Calcolatore Campione
     function calcGauge() {
-      const gSts = parseFloat(document.getElementById('gaugeStitches').value);
-      const gRows = parseFloat(document.getElementById('gaugeRows').value);
-      const tWidth = parseFloat(document.getElementById('targetWidth').value);
-      const tHeight = parseFloat(document.getElementById('targetHeight').value);
-      const box = document.getElementById('gaugeResult');
-
-      let html = '';
-      if (gSts > 0 && tWidth > 0) {
-        const neededSts = Math.round((gSts / 10) * tWidth);
-        html += `<div>• <strong>Maglie da avviare:</strong> ${neededSts} maglie (per ${tWidth} cm)</div>`;
+      const sts = parseFloat(document.getElementById('gSts').value) || 20;
+      const rows = parseFloat(document.getElementById('gRows').value) || 28;
+      const w = parseFloat(document.getElementById('tWidth').value) || 50;
+      const h = parseFloat(document.getElementById('tHeight').value) || 60;
+      const wash = parseFloat(document.getElementById('washCm').value) || 10;
+      const pat = parseFloat(document.getElementById('patSts').value);
+      const factor = 10 / wash;
+      const avvio = Math.round((sts / 10) * w * factor);
+      const ferriTot = Math.round((rows / 10) * h * factor);
+      let advice = '';
+      if (pat > 0) {
+        if (sts > pat) advice = '<br>⚠️ Hai più maglie dello schema (mano stretta): prova <b>ferri più grandi (+0.5 mm)</b>.';
+        else if (sts < pat) advice = '<br>⚠️ Hai meno maglie dello schema (mano morbida): prova <b>ferri più piccoli (-0.5 mm)</b>.';
+        else advice = '<br>✅ Tensione identica allo schema!';
       }
-      if (gRows > 0 && tHeight > 0) {
-        const neededRows = Math.round((gRows / 10) * tHeight);
-        html += `<div>• <strong>Ferri da lavorare:</strong> ${neededRows} ferri (per ${tHeight} cm)</div>`;
-      }
-      box.innerHTML = html || 'Inserisci i dati del campione per calcolare maglie da avviare e ferri totali.';
+      document.getElementById('gaugeResult').innerHTML = `<b>Avvia: ${avvio} maglie</b> • <b>Lavora: ${ferriTot} ferri</b>${wash !== 10 ? ` (corretto post-lavaggio ${wash} cm)` : ''}${advice}`;
     }
 
-    // Calcolatore Diminuzioni/Aumenti Uniformi
-    function calcShaping() {
-      const start = parseInt(document.getElementById('currentSts').value, 10);
-      const end = parseInt(document.getElementById('finalSts').value, 10);
-      const rows = parseInt(document.getElementById('shapingRows').value, 10);
-      const box = document.getElementById('shapingResult');
-
-      if (isNaN(start) || isNaN(end) || isNaN(rows) || rows <= 0 || start === end) {
-        box.innerHTML = 'Inserisci maglie iniziali, finali e ferri disponibili per ottenere la cadenza esatta.';
-        return;
-      }
-
-      const diff = Math.abs(start - end);
-      const action = end < start ? 'diminuire' : 'aumentare';
-      const step = (rows / diff).toFixed(1);
-      const baseEvery = Math.floor(rows / diff);
-      const remainder = rows % diff;
-
-      let detail = `Devi <strong>${action} ${diff} maglie</strong> in ${rows} ferri (in media 1 maglia ogni <strong>${step} ferri</strong>).`;
-      if (baseEvery >= 1) {
-        detail += `<br><br>💡 <strong>Suggerimento pratico:</strong> lavorando su entrambi i lati (2 maglie per volta), farai <strong>${Math.floor(diff / 2)}</strong> sessioni bilaterali ogni ~${(rows / Math.max(1, Math.floor(diff / 2))).toFixed(1)} ferri.`;
-      }
-      if (remainder > 0 && baseEvery >= 1) {
-        detail += `<br>Oppure 1 maglia ogni ${baseEvery} ferri per ${diff - remainder} volte, e ogni ${baseEvery + 1} ferri per ${remainder} volte.`;
-      }
-
-      box.innerHTML = detail;
-    }
-
-    // Navigazione Tab
-    function switchTab(tabName, btnEl) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.getElementById('tab-' + tabName).classList.add('active');
+    function showTab(id, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      btnEl.classList.add('active');
+      document.getElementById('tab-' + id).classList.add('active');
+      btn.classList.add('active');
     }
 
-    // Wake Lock (Schermo sempre acceso)
-    async function toggleWakeLock() {
-      const btn = document.getElementById('wakeLockBtn');
-      if (!('wakeLock' in navigator)) {
-        alert('Il tuo browser non supporta il blocco schermo automatico.');
-        return;
-      }
-      try {
-        if (wakeLock === null) {
-          wakeLock = await navigator.wakeLock.request('screen');
-          btn.textContent = '☀️ Schermo: Sempre Acceso';
-          btn.classList.add('active');
-          wakeLock.addEventListener('release', () => {
-            wakeLock = null;
-            btn.textContent = '☀️ Schermo: Normale';
-            btn.classList.remove('active');
-          });
-        } else {
-          await wakeLock.release();
-          wakeLock = null;
-        }
-      } catch (err) {
-        alert('Impossibile attivare lo schermo sempre acceso su questo dispositivo.');
+    async function toggleWake() {
+      const btn = document.getElementById('wakeBtn');
+      if (!wakeLock && 'wakeLock' in navigator) {
+        try { wakeLock = await navigator.wakeLock.request('screen'); btn.textContent = '☀️ Schermo: Sempre Acceso'; btn.classList.add('active'); } catch(e) {}
+      } else if (wakeLock) {
+        await wakeLock.release(); wakeLock = null; btn.textContent = '☀️ Schermo: Normale'; btn.classList.remove('active');
       }
     }
 
-    // Backup Export / Import
     function exportBackup() {
-      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = url;
-      a.download = `maglialab-backup-${new Date().toISOString().slice(0,10)}.json`;
-      a.click();
-      URL.revokeObjectURL(url);
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'}));
+      a.download = 'MagliaLab_backup.json'; a.click();
     }
 
-    function importBackup(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (imported && Array.isArray(imported.projects) && imported.projects.length > 0) {
-            appState = imported;
-            saveState();
-            renderAll();
-            alert('Backup ripristinato con successo!');
-          } else {
-            alert('File non valido.');
-          }
-        } catch (err) {
-          alert('Errore durante la lettura del file.');
-        }
-      };
-      reader.readAsText(file);
+    function importBackup(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { db = JSON.parse(r.result); persist(); render(); alert('Backup ripristinato!'); };
+      r.readAsText(f);
     }
 
-    loadState();
+    render();
   </script>
 </body>
 </html>
