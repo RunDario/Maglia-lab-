@@ -1,260 +1,208 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#161412" />
-  <title>MagliaLab - by Padovan</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MagliaLab - Contagiri & Schema</title>
   <style>
     :root {
-      --bg: #161412; --card: #221f1c; --card-alt: #2b2723;
-      --accent: #e07a5f; --accent-hover: #eb8c73; --secondary: #81b29a;
-      --text: #f4f1de; --muted: #a8a29e; --border: #38332e; --radius: 16px;
+      --bg: #141210;
+      --card: #1f1c19;
+      --accent: #d97757;
+      --accent-dark: #b85d40;
+      --text: #f5f2eb;
+      --muted: #a39e93;
+      --border: #332e29;
     }
-    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    header { background: var(--card); padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 10; }
-    .brand h1 { margin: 0; font-size: 1.25rem; }
-    .brand p { margin: 2px 0 0; font-size: 0.78rem; color: var(--muted); }
-    button { border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-family: inherit; }
-    .btn-wake { background: var(--card-alt); color: var(--text); border: 1px solid var(--border); padding: 8px 12px; font-size: 0.8rem; }
-    .btn-wake.active { background: var(--secondary); color: #161412; }
-    main { padding: 16px; max-width: 600px; margin: 0 auto; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; margin-bottom: 16px; }
-    .card h2 { margin: 0 0 12px; font-size: 0.95rem; color: var(--accent); text-transform: uppercase; letter-spacing: 0.5px; }
-    .big-num { font-size: 4.5rem; font-weight: 800; text-align: center; line-height: 1; margin: 10px 0; }
-    .btn-main { width: 100%; background: var(--accent); color: #161412; font-size: 1.5rem; padding: 20px; border-radius: 16px; margin-bottom: 10px; }
-    .row { display: flex; gap: 10px; }
-    .btn-sub { flex: 1; background: var(--card-alt); color: var(--text); border: 1px solid var(--border); padding: 12px; font-size: 0.95rem; }
-    label { display: block; font-size: 0.8rem; color: var(--muted); margin: 8px 0 4px; }
-    input, textarea, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.95rem; font-family: inherit; }
-    .result-box { background: var(--card-alt); border-left: 4px solid var(--secondary); padding: 12px; border-radius: 10px; margin-top: 12px; font-size: 0.9rem; line-height: 1.4; }
-    .chart-wrap { position: relative; overflow: hidden; border-radius: 12px; border: 1px solid var(--border); margin-top: 10px; background: #fff; }
-    .chart-wrap img { width: 100%; display: block; }
-    .row-guide { position: absolute; left: 0; right: 0; height: 18px; background: rgba(224, 122, 95, 0.45); border-top: 2px solid var(--accent); border-bottom: 2px solid var(--accent); pointer-events: none; transition: bottom 0.2s; }
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; padding: 8px 0 14px; }
-    nav button { flex: 1; background: none; color: var(--muted); font-size: 0.85rem; padding: 6px; }
-    nav button.active { color: var(--accent); }
-    .tab { display: none; }
-    .tab.active { display: block; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+    .title { font-size: 1.3rem; font-weight: 800; }
+    .subtitle { font-size: 0.75rem; color: var(--muted); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    .counter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .big-num { font-size: 3.2rem; font-weight: 900; min-width: 85px; text-align: center; }
+    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 14px; padding: 18px 10px; font-size: 1.25rem; font-weight: 800; cursor: pointer; }
+    .btn-main:active { background: var(--accent-dark); transform: scale(0.98); }
+    .sub-btns { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
+    .motif-badge { text-align: center; font-size: 0.85rem; color: var(--accent); margin-top: 6px; font-weight: 600; }
+    
+    /* Sezione Schema subito sotto */
+    .schema-viewer { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: #fff; margin-top: 8px; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+    .schema-viewer img { width: 100%; display: block; }
+    .guide-bar { position: absolute; left: 0; right: 0; height: 18px; background: rgba(217, 119, 87, 0.35); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.2s ease; }
+    
+    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .control-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .stepper { display: flex; align-items: center; background: #141210; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+    .stepper button { background: #2b2723; color: var(--text); border: none; width: 38px; height: 40px; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+    .stepper button:active { background: var(--accent); color: #141210; }
+    .stepper input { width: 100%; background: transparent; border: none; color: var(--text); text-align: center; font-size: 1rem; font-weight: 700; outline: none; }
+    .file-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+    input[type="file"] { font-size: 0.8rem; color: var(--muted); width: 100%; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">
-      <h1>🧶 MagliaLab</h1>
-      <p>by Padovan</p>
+
+  <div class="header">
+    <div>
+      <div class="title">🧶 MagliaLab</div>
+      <div class="subtitle">by Padovan</div>
     </div>
-    <button id="wakeBtn" class="btn-wake" onclick="toggleWake()">☀️ Schermo: Normale</button>
-  </header>
+    <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="resetAll()">Azzera</button>
+  </div>
 
-  <main>
-    <!-- TAB 1: CONTAGIRI & SCHEMA -->
-    <section id="tab-counter" class="tab active">
-      <div class="card">
-        <div class="row">
-          <select id="projSelect" onchange="switchProject()"></select>
-          <button class="btn-sub" style="flex:0 0 auto;background:var(--accent);color:#161412;" onclick="newProject()">+ Nuovo</button>
-        </div>
-        <div class="big-num" id="rowCount">0</div>
-        <div id="repeatInfo" style="text-align:center;color:var(--secondary);font-size:0.9rem;margin-bottom:10px;"></div>
-        <button class="btn-main" onclick="addRow(1)">+ 1 FERRO</button>
-        <div class="row">
-          <button class="btn-sub" onclick="addRow(-1)">↩️ -1 Annulla</button>
-          <button class="btn-sub" onclick="setRepeat()">🔁 Ripeti Motivo</button>
-        </div>
-      </div>
+  <!-- CONTAGIRI COMPATTO -->
+  <div class="card">
+    <div class="counter-row">
+      <div class="big-num" id="ferroDisplay">0</div>
+      <button class="btn-main" onclick="addFerro(1)">+ 1 FERRO</button>
+    </div>
+    <div class="motif-badge" id="motifInfo">Motivo: libero</div>
+    <div class="sub-btns">
+      <button class="btn-sec" onclick="addFerro(-1)">↩️ -1 Annulla</button>
+      <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti Motivo</button>
+    </div>
+  </div>
 
-      <div class="card">
-        <h2>📐 Guida Schema a Quadretti</h2>
-        <label>Carica screenshot dello schema (da rivista / Google Lens)</label>
-        <input type="file" accept="image/*" onchange="loadChartImg(event)" />
-        <div class="row">
-          <div><label>Ferri totali schema</label><input type="number" id="chartRows" value="18" oninput="saveProject()" /></div>
-          <div><label>Offset altezza (%)</label><input type="number" id="chartOffset" value="4" oninput="saveProject()" /></div>
-        </div>
-        <div id="chartContainer" class="chart-wrap" style="display:none;">
-          <img id="chartImg" alt="Schema" />
-          <div id="rowGuide" class="row-guide" style="bottom:4%;"></div>
-        </div>
-      </div>
-    </section>
+  <!-- SCHEMA SUBITO VISIBILE -->
+  <div class="card">
+    <div class="file-row">
+      <input type="file" id="imgInput" accept="image/*" onchange="loadImage(event)">
+    </div>
 
-    <!-- TAB 2: CAMPIONE & IMPORTA RIVISTA -->
-    <section id="tab-calc" class="tab">
-      <div class="card">
-        <h2>📷 Importa da Rivista (Google Lens)</h2>
-        <label>Incolla il testo copiato dalla pagina della rivista</label>
-        <textarea id="lensText" rows="3" placeholder="Es. g 900 filato... ferri n. 15... cm 10 x 10 = 7 m. e 10 f. ripetere 18 ferri"></textarea>
-        <button class="btn-sub" style="width:100%;margin-top:8px;background:var(--secondary);color:#161412;" onclick="parseMagazine()">Estrai Dati Automaticamente</button>
-        <div id="parseOut" class="result-box" style="display:none;"></div>
-      </div>
+    <div class="schema-viewer" id="schemaBox">
+      <span id="placeholderText" style="color:#666; font-size:0.9rem;">Carica foto dello schema</span>
+      <img id="schemaImg" style="display:none;" alt="Schema">
+      <div class="guide-bar" id="guideBar" style="display:none; bottom: 10%;"></div>
+    </div>
 
-      <div class="card">
-        <h2>📏 Scheda Campione (10x10 cm) & Lavaggio</h2>
-        <div class="row">
-          <div><label>Maglie in 10 cm</label><input type="number" id="gSts" value="20" oninput="calcGauge()" /></div>
-          <div><label>Ferri in 10 cm</label><input type="number" id="gRows" value="28" oninput="calcGauge()" /></div>
-        </div>
-        <div class="row">
-          <div><label>Larghezza voluta (cm)</label><input type="number" id="tWidth" value="50" oninput="calcGauge()" /></div>
-          <div><label>Altezza voluta (cm)</label><input type="number" id="tHeight" value="60" oninput="calcGauge()" /></div>
-        </div>
-        <div class="row">
-          <div><label>Campione schema (m.)</label><input type="number" id="patSts" placeholder="Opzionale" oninput="calcGauge()" /></div>
-          <div><label>Misura post-lavaggio (cm)</label><input type="number" id="washCm" value="10" step="0.5" oninput="calcGauge()" /></div>
-        </div>
-        <div id="gaugeResult" class="result-box"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3: PROGETTI & BACKUP -->
-    <section id="tab-proj" class="tab">
-      <div class="card">
-        <h2>📝 Note & Occorrente Progetto</h2>
-        <label>Nome Lavoro</label><input type="text" id="projName" oninput="saveProject()" />
-        <label>Filato, Ferri e Appunti</label><textarea id="projNotes" rows="5" oninput="saveProject()"></textarea>
-      </div>
-      <div class="card">
-        <h2>💾 Backup Locale (JSON)</h2>
-        <div class="row">
-          <button class="btn-sub" onclick="exportBackup()">⬇️ Esporta</button>
-          <button class="btn-sub" onclick="document.getElementById('impFile').click()">⬆️ Importa</button>
-          <input type="file" id="impFile" accept=".json" style="display:none;" onchange="importBackup(event)" />
+    <div class="controls-grid">
+      <div class="control-group">
+        <label>Ferri totali schema</label>
+        <div class="stepper">
+          <button onclick="stepValue('totalRows', -1)">−</button>
+          <input type="text" inputmode="numeric" id="totalRows" value="31" oninput="cleanNumber(this)" onchange="updateBar()">
+          <button onclick="stepValue('totalRows', 1)">+</button>
         </div>
       </div>
-    </section>
-  </main>
+      <div class="control-group">
+        <label>Offset altezza (%)</label>
+        <div class="stepper">
+          <button onclick="stepValue('offsetPct', -1)">−</button>
+          <input type="text" inputmode="numeric" id="offsetPct" value="10" oninput="cleanNumber(this)" onchange="updateBar()">
+          <button onclick="stepValue('offsetPct', 1)">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
-  <nav>
-    <button class="active" onclick="showTab('counter', this)">🔢 Contagiri</button>
-    <button onclick="showTab('calc', this)">📐 Campione & Lens</button>
-    <button onclick="showTab('proj', this)">📁 Progetti</button>
-  </nav>
+<script>
+  let state = JSON.parse(localStorage.getItem('magliaLabData')) || {
+    ferro: 0,
+    ripeti: 0,
+    totalRows: 31,
+    offsetPct: 10,
+    imgData: null
+  };
 
-  <script>
-    let db = JSON.parse(localStorage.getItem('maglialab_v2')) || {
-      current: 0,
-      projects: [{ name: 'Maglione Inverno', rows: 0, repeat: 0, notes: '', chartRows: 18, chartOffset: 4, chartImg: '' }]
-    };
-    let wakeLock = null;
+  function saveState() {
+    localStorage.setItem('magliaLabData', JSON.stringify(state));
+  }
 
-    function persist() { localStorage.setItem('maglialab_v2', JSON.stringify(db)); }
-    function cur() { return db.projects[db.current]; }
+  function cleanNumber(el) {
+    // Permette di svuotare completamente il campo o inserire 0 senza blocchi
+    el.value = el.value.replace(/[^0-9]/g, '');
+    const val = el.value === '' ? 0 : parseInt(el.value, 10);
+    state[el.id] = val;
+    saveState();
+    updateBar();
+  }
 
-    function render() {
-      const sel = document.getElementById('projSelect');
-      sel.innerHTML = db.projects.map((p, i) => `<option value="${i}" ${i===db.current?'selected':''}>${p.name} (Ferro ${p.rows})</option>`).join('');
-      const p = cur();
-      document.getElementById('rowCount').textContent = p.rows;
-      document.getElementById('projName').value = p.name;
-      document.getElementById('projNotes').value = p.notes || '';
-      document.getElementById('chartRows').value = p.chartRows || 18;
-      document.getElementById('chartOffset').value = p.chartOffset || 4;
-      const rep = document.getElementById('repeatInfo');
-      if (p.repeat > 0) {
-        const mod = p.rows % p.repeat;
-        rep.textContent = `Motivo ${p.repeat} ferri: ferro ${mod === 0 && p.rows > 0 ? p.repeat : mod} di ${p.repeat}`;
-      } else rep.textContent = '';
+  function stepValue(id, delta) {
+    const el = document.getElementById(id);
+    let current = el.value === '' ? 0 : parseInt(el.value, 10);
+    let next = Math.max(0, current + delta);
+    el.value = next;
+    state[id] = next;
+    saveState();
+    updateBar();
+  }
 
-      const box = document.getElementById('chartContainer');
-      if (p.chartImg) {
-        box.style.display = 'block';
-        document.getElementById('chartImg').src = p.chartImg;
-        const tot = Math.max(1, Number(p.chartRows) || 18);
-        const step = ((p.rows % tot) / tot) * 88;
-        document.getElementById('rowGuide').style.bottom = ((Number(p.chartOffset) || 4) + step) + '%';
-      } else box.style.display = 'none';
-      calcGauge();
-    }
-
-    function addRow(d) { cur().rows = Math.max(0, cur().rows + d); persist(); render(); }
-    function setRepeat() { const v = prompt('Ogni quanti ferri si ripete il motivo? (0 per togliere)', cur().repeat || 0); if (v !== null) { cur().repeat = Math.max(0, parseInt(v)||0); persist(); render(); } }
-    function switchProject() { db.current = parseInt(document.getElementById('projSelect').value); persist(); render(); }
-    function newProject() { const n = prompt('Nome nuovo progetto:'); if (n) { db.projects.push({ name: n, rows: 0, repeat: 0, notes: '', chartRows: 18, chartOffset: 4, chartImg: '' }); db.current = db.projects.length - 1; persist(); render(); } }
-    function saveProject() {
-      const p = cur();
-      p.name = document.getElementById('projName').value || 'Progetto';
-      p.notes = document.getElementById('projNotes').value;
-      p.chartRows = parseInt(document.getElementById('chartRows').value) || 18;
-      p.chartOffset = parseFloat(document.getElementById('chartOffset').value) || 4;
-      persist(); render();
-    }
-
-    function loadChartImg(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { cur().chartImg = r.result; persist(); render(); };
-      r.readAsDataURL(f);
-    }
-
-    function parseMagazine() {
-      const txt = document.getElementById('lensText').value;
-      const mMatch = txt.match(/(\d+)\s*m\./i) || txt.match(/(\d+)\s*magli/i);
-      const fMatch = txt.match(/(\d+)\s*f\./i) || txt.match(/(\d+)\s*ferr/i);
-      const repMatch = txt.match(/(\d+)[°º]?\s*ferro:\s*ripetere/i) || txt.match(/ripetere\s*(\d+)/i);
-      const ferriNum = txt.match(/ferr[io]\s*n\.?\s*([\d,\.]+)/i);
-      let msg = [];
-      if (mMatch) { document.getElementById('gSts').value = mMatch[1]; msg.push(`Campione: ${mMatch[1]} maglie`); }
-      if (fMatch) { document.getElementById('gRows').value = fMatch[1]; msg.push(`${fMatch[1]} ferri`); }
-      if (repMatch) { cur().repeat = Math.max(1, parseInt(repMatch[1]) - 1); msg.push(`Ripetizione impostata a ${cur().repeat} ferri`); }
-      if (ferriNum) msg.push(`Ferri consigliati: n. ${ferriNum[1]}`);
-      cur().notes = (cur().notes ? cur().notes + '\n' : '') + txt.trim();
-      persist(); render();
-      const out = document.getElementById('parseOut');
-      out.style.display = 'block';
-      out.innerHTML = msg.length ? `✅ <b>Dati estratti e salvati nelle note:</b><br>${msg.join(' • ')}` : 'ℹ️ Testo salvato nelle note del progetto!';
-    }
-
-    function calcGauge() {
-      const sts = parseFloat(document.getElementById('gSts').value) || 20;
-      const rows = parseFloat(document.getElementById('gRows').value) || 28;
-      const w = parseFloat(document.getElementById('tWidth').value) || 50;
-      const h = parseFloat(document.getElementById('tHeight').value) || 60;
-      const wash = parseFloat(document.getElementById('washCm').value) || 10;
-      const pat = parseFloat(document.getElementById('patSts').value);
-      const factor = 10 / wash;
-      const avvio = Math.round((sts / 10) * w * factor);
-      const ferriTot = Math.round((rows / 10) * h * factor);
-      let advice = '';
-      if (pat > 0) {
-        if (sts > pat) advice = '<br>⚠️ Hai più maglie dello schema (mano stretta): prova <b>ferri più grandi (+0.5 mm)</b>.';
-        else if (sts < pat) advice = '<br>⚠️ Hai meno maglie dello schema (mano morbida): prova <b>ferri più piccoli (-0.5 mm)</b>.';
-        else advice = '<br>✅ Tensione identica allo schema!';
-      }
-      document.getElementById('gaugeResult').innerHTML = `<b>Avvia: ${avvio} maglie</b> • <b>Lavora: ${ferriTot} ferri</b>${wash !== 10 ? ` (corretto post-lavaggio ${wash} cm)` : ''}${advice}`;
-    }
-
-    function showTab(id, btn) {
-      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById('tab-' + id).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    async function toggleWake() {
-      const btn = document.getElementById('wakeBtn');
-      if (!wakeLock && 'wakeLock' in navigator) {
-        try { wakeLock = await navigator.wakeLock.request('screen'); btn.textContent = '☀️ Schermo: Sempre Acceso'; btn.classList.add('active'); } catch(e) {}
-      } else if (wakeLock) {
-        await wakeLock.release(); wakeLock = null; btn.textContent = '☀️ Schermo: Normale'; btn.classList.remove('active');
-      }
-    }
-
-    function exportBackup() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'}));
-      a.download = 'MagliaLab_backup.json'; a.click();
-    }
-
-    function importBackup(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { db = JSON.parse(r.result); persist(); render(); alert('Backup ripristinato!'); };
-      r.readAsText(f);
-    }
-
+  function addFerro(delta) {
+    state.ferro = Math.max(0, state.ferro + delta);
+    saveState();
     render();
-  </script>
+  }
+
+  function setRipeti() {
+    const val = prompt("Ogni quanti ferri si ripete il motivo? (0 per togliere)", state.ripeti);
+    if (val !== null) {
+      state.ripeti = Math.max(0, parseInt(val, 10) || 0);
+      saveState();
+      render();
+    }
+  }
+
+  function resetAll() {
+    if (confirm("Vuoi azzerare il conteggio dei ferri?")) {
+      state.ferro = 0;
+      saveState();
+      render();
+    }
+  }
+
+  function loadImage(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      state.imgData = e.target.result;
+      saveState();
+      render();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function updateBar() {
+    const bar = document.getElementById('guideBar');
+    if (!state.imgData) return;
+    const tot = state.totalRows > 0 ? state.totalRows : 1;
+    const currentInMotif = state.ripeti > 0 ? ((state.ferro - 1 + state.ripeti) % state.ripeti) : (state.ferro > 0 ? state.ferro - 1 : 0);
+    const stepPct = (80 - state.offsetPct) / tot;
+    const bottomPos = state.offsetPct + (Math.max(0, currentInMotif) * stepPct);
+    bar.style.bottom = Math.min(92, Math.max(0, bottomPos)) + '%';
+  }
+
+  function render() {
+    document.getElementById('ferroDisplay').textContent = state.ferro;
+    document.getElementById('totalRows').value = state.totalRows;
+    document.getElementById('offsetPct').value = state.offsetPct;
+
+    const motifEl = document.getElementById('motifInfo');
+    if (state.ripeti > 0 && state.ferro > 0) {
+      const pos = ((state.ferro - 1) % state.ripeti) + 1;
+      motifEl.textContent = `Motivo ${state.ripeti} ferri: ferro ${pos} di ${state.ripeti}`;
+    } else if (state.ripeti > 0) {
+      motifEl.textContent = `Motivo impostato: ${state.ripeti} ferri`;
+    } else {
+      motifEl.textContent = 'Motivo: libero';
+    }
+
+    const img = document.getElementById('schemaImg');
+    const bar = document.getElementById('guideBar');
+    const ph = document.getElementById('placeholderText');
+    if (state.imgData) {
+      img.src = state.imgData;
+      img.style.display = 'block';
+      bar.style.display = 'block';
+      ph.style.display = 'none';
+      updateBar();
+    }
+  }
+
+  render();
+</script>
 </body>
 </html>
