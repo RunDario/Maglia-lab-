@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MagliaLab - by Padovan</title>
+  <title>MagliaLab - Pieno & Vuoto</title>
   <style>
     :root {
       --bg: #141210;
@@ -15,77 +15,48 @@
       --border: #332e29;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 10px 10px 76px 10px; background: var(--bg); color: var(--text); }
+    body { margin: 0; padding: 12px 12px 76px 12px; background: var(--bg); color: var(--text); }
 
-    /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
-    .title { font-size: 1.2rem; font-weight: 800; }
-    .subtitle { font-size: 0.7rem; color: var(--muted); }
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .title { font-size: 1.25rem; font-weight: 800; }
+    .subtitle { font-size: 0.72rem; color: var(--muted); }
     .header-actions { display: flex; gap: 6px; }
-    .pill-btn { background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-btn { background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 6px 11px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
     .pill-btn.active { background: #3d321c; border-color: #f4b400; color: #f4b400; }
 
-    /* Tabs & Cards */
     .tab-content { display: none; }
     .tab-content.active { display: block; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
 
-    /* Contagiri */
-    .project-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
-    .project-select { flex: 1; background: #141210; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.85rem; font-weight: 700; }
-    .counter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .big-num { font-size: 2.9rem; font-weight: 900; min-width: 76px; text-align: center; line-height: 1; }
-    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 12px; padding: 15px 8px; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
+    .project-bar { display: flex; gap: 6px; margin-bottom: 10px; }
+    .project-select { flex: 1; background: #141210; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.9rem; font-weight: 700; }
+    .counter-row { display: flex; align-items: center; gap: 10px; }
+    .big-num { font-size: 3.1rem; font-weight: 900; min-width: 80px; text-align: center; line-height: 1; }
+    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 12px; padding: 16px 10px; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
     .btn-main:active { background: var(--accent-dark); transform: scale(0.98); }
-    .sub-btns { display: flex; gap: 6px; margin-top: 8px; }
-    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
-    .btn-sec:active { background: #3a342e; }
-    .motif-badge { text-align: center; font-size: 0.8rem; color: var(--accent); margin-top: 5px; font-weight: 600; }
+    .sub-btns { display: flex; gap: 6px; margin-top: 10px; }
+    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 9px 6px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .motif-badge { text-align: center; font-size: 0.8rem; color: var(--accent); margin-top: 6px; font-weight: 600; }
 
-    /* Istruzione riga sincronizzata */
-    .row-instruction-box { background: #141210; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
-    .row-instruction-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
-    .row-instruction-input { width: 100%; background: #1f1c19; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 7px 9px; font-size: 0.88rem; }
+    /* Box Pieno / Vuoto */
+    .pv-display { background: #141210; border: 1px solid var(--border); border-radius: 12px; padding: 12px; margin-top: 10px; }
+    .pv-header { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .pv-visual { display: flex; flex-wrap: wrap; gap: 4px; min-height: 28px; margin-bottom: 10px; align-items: center; }
+    .cell-p { background: var(--accent); color: #141210; font-weight: 800; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; }
+    .cell-v { background: #2b2723; color: var(--text); border: 1px solid var(--border); font-weight: 700; padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; }
+    .pv-input { width: 100%; background: #1f1c19; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 9px; font-size: 0.95rem; font-weight: 600; }
+    .pv-quick-btns { display: flex; gap: 6px; margin-top: 8px; }
 
-    /* Schema & Guida */
-    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
-    input[type="file"] { font-size: 0.75rem; color: var(--muted); max-width: 100%; }
-    .schema-viewer { position: relative; width: 100%; overflow: auto; border-radius: 8px; background: #fff; min-height: 160px; max-height: 55vh; display: flex; align-items: center; justify-content: center; }
-    .schema-wrap { position: relative; width: 100%; }
-    .schema-wrap img { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-    .guide-bar { position: absolute; left: 0; right: 0; height: 14px; background: rgba(230, 57, 70, 0.28); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.12s ease; }
+    /* Modale incolla tutto */
+    .bulk-box { display: none; margin-top: 10px; background: #141210; border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
+    .bulk-box.active { display: block; }
+    textarea { width: 100%; min-height: 150px; background: #1f1c19; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.9rem; line-height: 1.4; }
 
-    /* Ritaglio rapido integrato */
-    .crop-overlay { display: none; margin-top: 8px; background: #141210; border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
-    .crop-overlay.active { display: block; }
-    .crop-stage { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; touch-action: none; }
-    .crop-stage img { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
-    .crop-dim { position: absolute; left: 0; right: 0; background: rgba(0, 0, 0, 0.55); pointer-events: none; }
-    .crop-line { position: absolute; left: 0; right: 0; height: 24px; margin-top: -12px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; cursor: ns-resize; z-index: 5; }
-    .crop-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; }
-    .crop-top-line::before { background: #2196f3; }
-    .crop-bottom-line::before { background: #4caf50; }
-    .crop-tag { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; color: #fff; }
-    .crop-top-line .crop-tag { background: #2196f3; }
-    .crop-bottom-line .crop-tag { background: #4caf50; }
-    .crop-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
-    .crop-sliders input[type="range"] { width: 100%; }
-
-    /* Controlli compatti su 3 colonne */
-    .controls-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-    .ctrl-box label { display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 3px; text-align: center; white-space: nowrap; }
-    .stepper { display: flex; align-items: center; background: #141210; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
-    .stepper button { background: #2b2723; color: var(--text); border: none; width: 28px; height: 34px; font-size: 1.05rem; font-weight: bold; cursor: pointer; padding: 0; }
-    .stepper button:active { background: var(--accent); color: #141210; }
-    .stepper input { width: 100%; min-width: 0; background: transparent; border: none; color: var(--text); text-align: center; font-size: 0.88rem; font-weight: 700; outline: none; padding: 0; }
-
-    /* Calcolatore & Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .form-group input, textarea { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
-    .result-box { background: #2b2723; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
+    .form-group input { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
+    .result-box { background: #2b2723; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; }
 
-    /* Bottom Navigation */
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1715; border-top: 1px solid var(--border); display: flex; height: 60px; z-index: 100; }
     .nav-item { flex: 1; background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; cursor: pointer; gap: 3px; }
     .nav-item.active { color: var(--accent); }
@@ -97,7 +68,7 @@
   <div class="header">
     <div>
       <div class="title">🧶 MagliaLab</div>
-      <div class="subtitle">by Padovan</div>
+      <div class="subtitle">Modalità Pieno & Vuoto</div>
     </div>
     <div class="header-actions">
       <button id="voiceBtn" class="pill-btn active" onclick="toggleVoice()">🔊 Voce: ON</button>
@@ -105,12 +76,12 @@
     </div>
   </div>
 
-  <!-- TAB 1: CONTAGIRI + SCHEMA -->
+  <!-- TAB 1: CONTAGIRI & PIENO/VUOTO -->
   <div id="tab-counter" class="tab-content active">
     <div class="card">
       <div class="project-bar">
         <select id="projectSelect" class="project-select" onchange="switchProject()"></select>
-        <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="newProject()">+ Nuovo</button>
+        <button class="btn-sec" style="flex:0; white-space:nowrap; padding:0 12px;" onclick="newProject()">+ Nuovo</button>
       </div>
 
       <div class="counter-row">
@@ -118,105 +89,52 @@
         <button class="btn-main" onclick="addFerro(1)">+ 1 FERRO</button>
       </div>
       <div class="motif-badge" id="motifInfo">Motivo: libero</div>
+
       <div class="sub-btns">
-        <button class="btn-sec" onclick="addFerro(-1)">↩️ -1 Annulla</button>
-        <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti Motivo</button>
+        <button class="btn-sec" onclick="addFerro(-1)">↩️ -1</button>
+        <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti</button>
         <button class="btn-sec" onclick="speakCurrentRow()">🗣️ Rileggi</button>
-        <button class="btn-sec" style="flex:0.6;" onclick="resetCounter()">Azzera</button>
+        <button class="btn-sec" style="flex:0.7;" onclick="resetCounter()">Azzera</button>
       </div>
 
-      <!-- ISTRUZIONE RIGA ATTUALE -->
-      <div class="row-instruction-box">
-        <div class="row-instruction-label">
-          <span id="rowInstLabel">Istruzione ferro 0</span>
-          <span style="color:var(--accent); cursor:pointer;" onclick="openBulkInstructions()">📋 Incolla tutte le righe</span>
+      <!-- SEQUENZA PIENO / VUOTO DELLA RIGA -->
+      <div class="pv-display">
+        <div class="pv-header">
+          <span id="rowInstLabel">Ferro 0</span>
+          <span style="color:var(--accent); font-weight:700; cursor:pointer;" onclick="toggleBulkBox()">📋 Carica tutte le righe</span>
         </div>
-        <input type="text" id="rowInstructionInput" class="row-instruction-input"
-               placeholder="Es. 2 dir, 1 gettato, 3 rov (viene letta a voce al click)"
+
+        <!-- Anteprima visiva a blocchi -->
+        <div class="pv-visual" id="pvVisual"></div>
+
+        <!-- Campo testo modifica diretta -->
+        <input type="text" id="rowInstructionInput" class="pv-input"
+               placeholder="Es. 3P 2V 3P oppure P P V V P"
                oninput="saveCurrentInstruction(this.value)">
-      </div>
-    </div>
 
-    <!-- SCHEMA SUBITO SOTTO -->
-    <div class="card">
-      <div class="file-row">
-        <input type="file" id="imgInput" accept="image/*" onchange="loadImage(event)">
-        <div style="display:flex; gap:6px;">
-          <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="openCropper()">✂️ Ritaglia</button>
-          <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="clearImage()">Rimuovi</button>
+        <!-- Pulsanti rapidi tastiera -->
+        <div class="pv-quick-btns">
+          <button class="btn-sec" onclick="appendToken('P')">⬛ + Pieno</button>
+          <button class="btn-sec" onclick="appendToken('V')">⬜ + Vuoto</button>
+          <button class="btn-sec" style="flex:0.6;" onclick="backspaceToken()">⌫</button>
         </div>
-      </div>
 
-      <!-- RITAGLIO RAPIDO INTEGRATO -->
-      <div id="cropOverlay" class="crop-overlay">
-        <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px; color:var(--accent);">
-          Posiziona INIZIO (ferro 1 in basso) e FINE (ultimo ferro in alto)
-        </div>
-        <div class="crop-stage" id="cropStage">
-          <img id="cropRawImg" alt="Ritaglio schema">
-          <div class="crop-dim" id="cropDimTop" style="top:0;"></div>
-          <div class="crop-dim" id="cropDimBottom" style="bottom:0;"></div>
-          <div class="crop-line crop-top-line" id="cropTopHandle">
-            <span class="crop-tag">FINE (ultimo ferro)</span>
+        <!-- Area incolla tutte le righe in blocco -->
+        <div id="bulkBox" class="bulk-box">
+          <div style="font-size:0.8rem; color:var(--accent); font-weight:700; margin-bottom:6px;">
+            Incolla tutte le righe (una per linea: Riga 1 = Ferro 1):
           </div>
-          <div class="crop-line crop-bottom-line" id="cropBottomHandle">
-            <span class="crop-tag">INIZIO (ferro 1)</span>
-          </div>
-        </div>
-        <div class="crop-sliders">
-          <div>
-            <label>Bordo alto (Fine): <span id="topPctLbl">5%</span></label>
-            <input type="range" id="cropTopRange" min="0" max="85" value="5" oninput="syncCropFromSliders()">
-          </div>
-          <div>
-            <label>Bordo basso (Inizio): <span id="botPctLbl">95%</span></label>
-            <input type="range" id="cropBotRange" min="15" max="100" value="95" oninput="syncCropFromSliders()">
-          </div>
-        </div>
-        <div class="sub-btns">
-          <button class="btn-main" style="padding:9px; font-size:0.88rem;" onclick="applyCrop()">✅ Applica Ritaglio & Calcola</button>
-          <button class="btn-sec" onclick="closeCropper()">Annulla</button>
-        </div>
-      </div>
-
-      <div class="schema-viewer" id="schemaBox">
-        <span id="placeholderText" style="color:#666; font-size:0.85rem;">Carica foto dello schema</span>
-        <div class="schema-wrap" id="schemaWrap" style="display:none;">
-          <img id="schemaImg" alt="Schema" onload="onSchemaImageLoad()">
-          <div class="guide-bar" id="guideBar" style="bottom: 0%; height: 14px;"></div>
-        </div>
-      </div>
-
-      <div class="controls-3col">
-        <div class="ctrl-box">
-          <label>Ferri schema</label>
-          <div class="stepper">
-            <button onclick="stepValue('totalRows', -1)">−</button>
-            <input type="text" inputmode="numeric" id="totalRows" value="31" oninput="cleanNumber(this)">
-            <button onclick="stepValue('totalRows', 1)">+</button>
-          </div>
-        </div>
-        <div class="ctrl-box">
-          <label>Offset (%)</label>
-          <div class="stepper">
-            <button onclick="stepValue('offsetPct', -1)">−</button>
-            <input type="text" inputmode="numeric" id="offsetPct" value="0" oninput="cleanNumber(this)">
-            <button onclick="stepValue('offsetPct', 1)">+</button>
-          </div>
-        </div>
-        <div class="ctrl-box">
-          <label>Alt. riga (px)</label>
-          <div class="stepper">
-            <button onclick="stepValue('barHeight', -1)">−</button>
-            <input type="text" inputmode="numeric" id="barHeight" value="14" oninput="cleanNumber(this)">
-            <button onclick="stepValue('barHeight', 1)">+</button>
+          <textarea id="bulkTextarea" placeholder="3P 2V 3P&#10;2P 4V 2P&#10;1P 6V 1P"></textarea>
+          <div class="sub-btns">
+            <button class="btn-main" style="padding:10px; font-size:0.9rem;" onclick="saveBulkInstructions()">✅ Salva tutte le righe</button>
+            <button class="btn-sec" onclick="toggleBulkBox()">Chiudi</button>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- TAB 2: CALCOLATORE CAMPIONE & ZOOM -->
+  <!-- TAB 2: CALCOLATORE CAMPIONE -->
   <div id="tab-calc" class="tab-content">
     <div class="card">
       <h3 style="margin:0 0 10px 0; font-size:1rem;">📐 Calcolatore Campione 10x10 cm</h3>
@@ -242,16 +160,6 @@
         Inserisci i dati del campione per calcolare maglie e ferri.
       </div>
     </div>
-
-    <div class="card">
-      <h3 style="margin:0 0 8px 0; font-size:1rem;">🔍 Zoom Schema</h3>
-      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 8px 0;">Regola l'ingrandimento dell'immagine dello schema nella scheda Contagiri.</p>
-      <div class="stepper" style="max-width: 180px;">
-        <button onclick="changeZoom(-10)">−</button>
-        <input type="text" id="zoomVal" value="100%" readonly>
-        <button onclick="changeZoom(10)">+</button>
-      </div>
-    </div>
   </div>
 
   <!-- TAB 3: PROGETTI & BACKUP -->
@@ -272,7 +180,6 @@
     </div>
   </div>
 
-  <!-- BARRA DI NAVIGAZIONE IN BASSO -->
   <nav class="bottom-nav">
     <button class="nav-item active" onclick="switchTab('counter', this)">
       <span class="nav-icon">🔢</span>
@@ -280,7 +187,7 @@
     </button>
     <button class="nav-item" onclick="switchTab('calc', this)">
       <span class="nav-icon">📐</span>
-      <span>Campione & Zoom</span>
+      <span>Campione</span>
     </button>
     <button class="nav-item" onclick="switchTab('projects', this)">
       <span class="nav-icon">📁</span>
@@ -289,53 +196,47 @@
   </nav>
 
 <script>
-  // Tutto salvato esclusivamente in locale sul dispositivo
-  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v5')) || {
+  let appData = JSON.parse(localStorage.getItem('magliaLabPV_v1')) || {
     currentId: 'proj_1',
     voiceEnabled: true,
     projects: {
       'proj_1': {
-        name: 'Maglione Inverno',
+        name: 'Schema Pieno/Vuoto',
         ferro: 0,
         ripeti: 0,
-        totalRows: 31,
-        offsetPct: 0,
-        barHeight: 14,
-        customBarHeight: false,
-        zoom: 100,
-        rawImgData: null,
-        imgData: null,
-        instructions: {}
+        instructions: {
+          1: '3P 2V 3P',
+          2: '2P 4V 2P'
+        }
       }
     }
   };
 
   let wakeLock = null;
-  let cropTopPct = 5;
-  let cropBotPct = 95;
-  let activeHandle = null;
 
   function save() {
-    try {
-      localStorage.setItem('magliaLabSuite_v5', JSON.stringify(appData));
-    } catch (e) {
-      alert("Spazio locale pieno: prova a rimuovere o ritagliare un'immagine più leggera.");
-    }
+    localStorage.setItem('magliaLabPV_v1', JSON.stringify(appData));
   }
 
   function getCurr() {
     const p = appData.projects[appData.currentId];
     if (!p.instructions) p.instructions = {};
-    if (typeof p.customBarHeight !== 'boolean') p.customBarHeight = false;
     return p;
   }
 
   function getEffectiveRowIndex(p) {
     if (p.ferro <= 0) return 0;
-    if (p.ripeti > 0) {
-      return ((p.ferro - 1) % p.ripeti) + 1;
-    }
-    return p.ferro;
+    return p.ripeti > 0 ? ((p.ferro - 1) % p.ripeti) + 1 : p.ferro;
+  }
+
+  // Converte "3P 2V" o "P V P" in testo naturale per la voce ("3 pieni, 2 vuoti")
+  function formatForSpeech(raw) {
+    if (!raw) return '';
+    return raw
+      .replace(/(\d+)\s*[pP]\b/g, '$1 pieni,')
+      .replace(/(\d+)\s*[vV]\b/g, '$1 vuoti,')
+      .replace(/\b[pP]\b/g, 'pieno,')
+      .replace(/\b[vV]\b/g, 'vuoto,');
   }
 
   function speakText(text) {
@@ -343,7 +244,7 @@
     window.speechSynthesis.cancel();
     const utter = new SpeechSynthesisUtterance(text);
     utter.lang = 'it-IT';
-    utter.rate = 1.02;
+    utter.rate = 1.0;
     window.speechSynthesis.speak(utter);
   }
 
@@ -351,33 +252,26 @@
     const p = getCurr();
     const rowNum = getEffectiveRowIndex(p);
     const desc = p.instructions[rowNum] || '';
-    const msg = desc ? `Ferro ${p.ferro}: ${desc}` : `Ferro ${p.ferro}`;
-    const prevVoice = appData.voiceEnabled;
+    const spokenDesc = formatForSpeech(desc);
+    const msg = spokenDesc ? `Ferro ${p.ferro}. ${spokenDesc}` : `Ferro ${p.ferro}`;
+    const prev = appData.voiceEnabled;
     appData.voiceEnabled = true;
     speakText(msg);
-    appData.voiceEnabled = prevVoice;
+    appData.voiceEnabled = prev;
   }
 
   function toggleVoice() {
     appData.voiceEnabled = !appData.voiceEnabled;
     save();
     renderVoiceBtn();
-    if (appData.voiceEnabled) {
-      speakText("Voce attiva");
-    } else if ('speechSynthesis' in window) {
-      window.speechSynthesis.cancel();
-    }
+    if (appData.voiceEnabled) speakText("Voce attiva");
+    else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
   }
 
   function renderVoiceBtn() {
     const btn = document.getElementById('voiceBtn');
-    if (appData.voiceEnabled) {
-      btn.textContent = '🔊 Voce: ON';
-      btn.classList.add('active');
-    } else {
-      btn.textContent = '🔇 Voce: OFF';
-      btn.classList.remove('active');
-    }
+    btn.textContent = appData.voiceEnabled ? '🔊 Voce: ON' : '🔇 Voce: OFF';
+    btn.classList.toggle('active', appData.voiceEnabled);
   }
 
   async function toggleWakeLock() {
@@ -393,12 +287,8 @@
             btn.textContent = '☀️ Schermo';
             btn.classList.remove('active');
           });
-        } else {
-          alert('Il tuo browser non supporta il blocco schermo automatico.');
         }
-      } catch (err) {
-        console.error(err);
-      }
+      } catch (e) {}
     } else {
       await wakeLock.release();
       wakeLock = null;
@@ -413,35 +303,6 @@
     document.getElementById('tab-' + tabId).classList.add('active');
     btnEl.classList.add('active');
     if (tabId === 'calc') calcSample();
-    if (tabId === 'counter') updateBar();
-  }
-
-  // Salvataggio esplicito di Alt. riga (px) in memoria quando modificato dall'utente
-  function cleanNumber(el) {
-    el.value = el.value.replace(/[^0-9]/g, '');
-    const val = el.value === '' ? 0 : parseInt(el.value, 10);
-    const p = getCurr();
-    p[el.id] = val;
-    if (el.id === 'barHeight') {
-      p.customBarHeight = true;
-    }
-    save();
-    updateBar();
-  }
-
-  function stepValue(id, delta) {
-    const el = document.getElementById(id);
-    const currVal = el.value === '' ? 0 : parseInt(el.value, 10);
-    const minVal = id === 'barHeight' ? 2 : 0;
-    const next = Math.max(minVal, currVal + delta);
-    el.value = next;
-    const p = getCurr();
-    p[id] = next;
-    if (id === 'barHeight') {
-      p.customBarHeight = true;
-    }
-    save();
-    updateBar();
   }
 
   function addFerro(delta) {
@@ -451,9 +312,8 @@
     render();
     if (delta > 0 && p.ferro > 0) {
       const rowNum = getEffectiveRowIndex(p);
-      const desc = p.instructions[rowNum] || '';
-      const spoken = desc ? `Ferro ${p.ferro}. ${desc}` : `Ferro ${p.ferro}`;
-      speakText(spoken);
+      const desc = formatForSpeech(p.instructions[rowNum] || '');
+      speakText(desc ? `Ferro ${p.ferro}. ${desc}` : `Ferro ${p.ferro}`);
     }
   }
 
@@ -463,28 +323,85 @@
     if (rowNum > 0) {
       p.instructions[rowNum] = val;
       save();
+      renderVisualBlocks(val);
     }
   }
 
-  function openBulkInstructions() {
+  function appendToken(letter) {
     const p = getCurr();
-    const maxRows = Math.max(p.totalRows || 1, p.ripeti || 0, 10);
-    const currentLines = [];
-    for (let i = 1; i <= maxRows; i++) {
-      currentLines.push(p.instructions[i] || '');
+    if (p.ferro === 0) {
+      p.ferro = 1;
     }
-    const input = prompt(
-      `Incolla le istruzioni una per riga (riga 1 = ferro 1, fino a ${maxRows}):`,
-      currentLines.join('\n')
-    );
-    if (input !== null) {
-      input.split('\n').forEach((line, idx) => {
-        const cleaned = line.trim();
-        if (cleaned) p.instructions[idx + 1] = cleaned;
-      });
-      save();
-      render();
+    const rowNum = getEffectiveRowIndex(p);
+    const curr = (p.instructions[rowNum] || '').trim();
+    const updated = curr ? `${curr} ${letter}` : letter;
+    p.instructions[rowNum] = updated;
+    save();
+    render();
+  }
+
+  function backspaceToken() {
+    const p = getCurr();
+    const rowNum = getEffectiveRowIndex(p);
+    if (rowNum <= 0) return;
+    const parts = (p.instructions[rowNum] || '').trim().split(/\s+/);
+    parts.pop();
+    p.instructions[rowNum] = parts.join(' ');
+    save();
+    render();
+  }
+
+  function toggleBulkBox() {
+    const box = document.getElementById('bulkBox');
+    const isOpen = box.classList.toggle('active');
+    if (isOpen) {
+      const p = getCurr();
+      const keys = Object.keys(p.instructions).map(Number).sort((a, b) => a - b);
+      const max = keys.length ? Math.max(...keys) : 0;
+      const lines = [];
+      for (let i = 1; i <= max; i++) {
+        lines.push(p.instructions[i] || '');
+      }
+      document.getElementById('bulkTextarea').value = lines.join('\n');
     }
+  }
+
+  function saveBulkInstructions() {
+    const p = getCurr();
+    const raw = document.getElementById('bulkTextarea').value;
+    p.instructions = {};
+    raw.split('\n').forEach((line, idx) => {
+      const cleaned = line.trim();
+      if (cleaned) p.instructions[idx + 1] = cleaned;
+    });
+    save();
+    document.getElementById('bulkBox').classList.remove('active');
+    render();
+  }
+
+  function renderVisualBlocks(text) {
+    const container = document.getElementById('pvVisual');
+    container.innerHTML = '';
+    if (!text || !text.trim()) {
+      container.innerHTML = '<span style="color:var(--muted); font-size:0.8rem;">Nessuna sequenza impostata per questo ferro</span>';
+      return;
+    }
+    const tokens = text.trim().split(/[\s,;-]+/);
+    tokens.forEach(tok => {
+      const span = document.createElement('span');
+      const upper = tok.toUpperCase();
+      if (upper.endsWith('P') || upper.includes('PIEN')) {
+        span.className = 'cell-p';
+        span.textContent = '⬛ ' + upper;
+      } else if (upper.endsWith('V') || upper.includes('VUOT')) {
+        span.className = 'cell-v';
+        span.textContent = '⬜ ' + upper;
+      } else {
+        span.className = 'cell-v';
+        span.textContent = tok;
+      }
+      container.appendChild(span);
+    });
   }
 
   function setRipeti() {
@@ -505,170 +422,15 @@
     }
   }
 
-  // Caricamento foto + apertura automatica del ritaglio rapido
-  function loadImage(event) {
-    const file = event.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(e) {
-      const p = getCurr();
-      p.rawImgData = e.target.result;
-      p.imgData = e.target.result;
-      p.customBarHeight = false;
-      save();
-      render();
-      openCropper();
-    };
-    reader.readAsDataURL(file);
-  }
-
-  function openCropper() {
-    const p = getCurr();
-    const src = p.rawImgData || p.imgData;
-    if (!src) {
-      alert("Prima carica una foto dello schema.");
-      return;
-    }
-    cropTopPct = 5;
-    cropBotPct = 95;
-    document.getElementById('cropRawImg').src = src;
-    document.getElementById('cropOverlay').classList.add('active');
-    renderCropHandles();
-  }
-
-  function closeCropper() {
-    document.getElementById('cropOverlay').classList.remove('active');
-  }
-
-  function renderCropHandles() {
-    cropTopPct = Math.max(0, Math.min(cropBotPct - 5, cropTopPct));
-    cropBotPct = Math.min(100, Math.max(cropTopPct + 5, cropBotPct));
-
-    document.getElementById('cropTopHandle').style.top = cropTopPct + '%';
-    document.getElementById('cropBottomHandle').style.top = cropBotPct + '%';
-    document.getElementById('cropDimTop').style.height = cropTopPct + '%';
-    document.getElementById('cropDimBottom').style.height = (100 - cropBotPct) + '%';
-
-    document.getElementById('cropTopRange').value = cropTopPct;
-    document.getElementById('cropBotRange').value = cropBotPct;
-    document.getElementById('topPctLbl').textContent = Math.round(cropTopPct) + '%';
-    document.getElementById('botPctLbl').textContent = Math.round(cropBotPct) + '%';
-  }
-
-  function syncCropFromSliders() {
-    cropTopPct = parseFloat(document.getElementById('cropTopRange').value);
-    cropBotPct = parseFloat(document.getElementById('cropBotRange').value);
-    renderCropHandles();
-  }
-
-  (function initDragCrop() {
-    const stage = document.getElementById('cropStage');
-    const topH = document.getElementById('cropTopHandle');
-    const botH = document.getElementById('cropBottomHandle');
-
-    topH.addEventListener('pointerdown', (e) => { e.preventDefault(); activeHandle = 'top'; });
-    botH.addEventListener('pointerdown', (e) => { e.preventDefault(); activeHandle = 'bot'; });
-
-    window.addEventListener('pointermove', (e) => {
-      if (!activeHandle) return;
-      const rect = stage.getBoundingClientRect();
-      if (!rect.height) return;
-      const pct = ((e.clientY - rect.top) / rect.height) * 100;
-      if (activeHandle === 'top') cropTopPct = pct;
-      if (activeHandle === 'bot') cropBotPct = pct;
-      renderCropHandles();
-    });
-
-    window.addEventListener('pointerup', () => { activeHandle = null; });
-  })();
-
-  function applyCrop() {
-    const p = getCurr();
-    const rawImg = document.getElementById('cropRawImg');
-    if (!rawImg.naturalHeight) return;
-
-    const canvas = document.createElement('canvas');
-    const sy = Math.round((cropTopPct / 100) * rawImg.naturalHeight);
-    const ey = Math.round((cropBotPct / 100) * rawImg.naturalHeight);
-    const sh = Math.max(10, ey - sy);
-
-    canvas.width = rawImg.naturalWidth;
-    canvas.height = sh;
-    const ctx = canvas.getContext('2d');
-    ctx.drawImage(rawImg, 0, sy, rawImg.naturalWidth, sh, 0, 0, canvas.width, sh);
-
-    p.imgData = canvas.toDataURL('image/jpeg', 0.9);
-    p.offsetPct = 0;
-    p.customBarHeight = false;
-    save();
-    closeCropper();
-    render();
-  }
-
-  function clearImage() {
-    const p = getCurr();
-    p.imgData = null;
-    p.rawImgData = null;
-    document.getElementById('imgInput').value = '';
-    closeCropper();
-    save();
-    render();
-  }
-
-  // Calcola l'altezza iniziale solo se l'utente non ha impostato manualmente Alt. riga (px)
-  function onSchemaImageLoad() {
-    const p = getCurr();
-    const img = document.getElementById('schemaImg');
-    const tot = p.totalRows > 0 ? p.totalRows : 1;
-    if (!p.customBarHeight && img.clientHeight > 0 && tot > 0) {
-      const calcPx = Math.max(2, Math.round(img.clientHeight / tot));
-      p.barHeight = calcPx;
-      document.getElementById('barHeight').value = calcPx;
-      save();
-    }
-    updateBar();
-  }
-
-  function updateBar() {
-    const p = getCurr();
-    const bar = document.getElementById('guideBar');
-    if (!p.imgData) return;
-
-    const h = Number.isFinite(p.barHeight) && p.barHeight > 0 ? p.barHeight : 14;
-    bar.style.height = h + 'px';
-
-    const tot = p.totalRows > 0 ? p.totalRows : 1;
-    const currentRow = p.ripeti > 0
-      ? ((p.ferro - 1 + p.ripeti) % p.ripeti)
-      : (p.ferro > 0 ? p.ferro - 1 : 0);
-
-    const usableSpan = 100 - p.offsetPct;
-    const stepPct = usableSpan / tot;
-    const bottomPos = p.offsetPct + (Math.max(0, currentRow) * stepPct);
-    bar.style.bottom = Math.min(99, Math.max(0, bottomPos)) + '%';
-  }
-
-  function changeZoom(delta) {
-    const p = getCurr();
-    p.zoom = Math.min(250, Math.max(50, (p.zoom || 100) + delta));
-    save();
-    render();
-    updateBar();
-  }
-
   function calcSample() {
     const cm = parseFloat(document.getElementById('cMaglie').value) || 0;
     const cf = parseFloat(document.getElementById('cFerri').value) || 0;
     const tl = parseFloat(document.getElementById('tLargh').value) || 0;
     const ta = parseFloat(document.getElementById('tAlt').value) || 0;
-
-    const maglieTot = Math.round((cm / 10) * tl);
-    const ferriTot = Math.round((cf / 10) * ta);
-
     document.getElementById('calcResult').innerHTML = `
       <strong>Risultato per ${tl} x ${ta} cm:</strong><br>
-      🧶 Avvia <strong>${maglieTot} maglie</strong><br>
-      📏 Lavora per <strong>${ferriTot} ferri</strong>
+      🧶 Avvia <strong>${Math.round((cm / 10) * tl)} maglie</strong><br>
+      📏 Lavora per <strong>${Math.round((cf / 10) * ta)} ferri</strong>
     `;
   }
 
@@ -676,19 +438,7 @@
     const name = prompt("Nome del nuovo progetto:", "Nuovo Lavoro");
     if (!name) return;
     const id = 'proj_' + Date.now();
-    appData.projects[id] = {
-      name: name,
-      ferro: 0,
-      ripeti: 0,
-      totalRows: 31,
-      offsetPct: 0,
-      barHeight: 14,
-      customBarHeight: false,
-      zoom: 100,
-      rawImgData: null,
-      imgData: null,
-      instructions: {}
-    };
+    appData.projects[id] = { name: name, ferro: 0, ripeti: 0, instructions: {} };
     appData.currentId = id;
     save();
     render();
@@ -728,7 +478,7 @@
     const blob = new Blob([JSON.stringify(appData)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'MagliaLab_Backup.json';
+    a.download = 'MagliaLab_PienoVuoto_Backup.json';
     a.click();
   }
 
@@ -766,17 +516,15 @@
     }
 
     document.getElementById('ferroDisplay').textContent = p.ferro;
-    document.getElementById('totalRows').value = p.totalRows;
-    document.getElementById('offsetPct').value = p.offsetPct;
-    document.getElementById('barHeight').value = p.barHeight;
-    document.getElementById('zoomVal').value = (p.zoom || 100) + '%';
-
     const rowNum = getEffectiveRowIndex(p);
     document.getElementById('rowInstLabel').textContent =
       p.ripeti > 0 && p.ferro > 0
-        ? `Istruzione ferro ${p.ferro} (motivo riga ${rowNum})`
-        : `Istruzione ferro ${p.ferro}`;
-    document.getElementById('rowInstructionInput').value = rowNum > 0 ? (p.instructions[rowNum] || '') : '';
+        ? `Ferro ${p.ferro} (motivo riga ${rowNum})`
+        : `Ferro ${p.ferro}`;
+
+    const currentText = rowNum > 0 ? (p.instructions[rowNum] || '') : '';
+    document.getElementById('rowInstructionInput').value = currentText;
+    renderVisualBlocks(currentText);
 
     const motifEl = document.getElementById('motifInfo');
     if (p.ripeti > 0 && p.ferro > 0) {
@@ -786,22 +534,6 @@
       motifEl.textContent = `Motivo impostato: ${p.ripeti} ferri`;
     } else {
       motifEl.textContent = 'Motivo: libero';
-    }
-
-    const wrap = document.getElementById('schemaWrap');
-    const img = document.getElementById('schemaImg');
-    const ph = document.getElementById('placeholderText');
-    if (p.imgData) {
-      if (img.src !== p.imgData) {
-        img.src = p.imgData;
-      }
-      wrap.style.width = (p.zoom || 100) + '%';
-      wrap.style.display = 'block';
-      ph.style.display = 'none';
-      updateBar();
-    } else {
-      wrap.style.display = 'none';
-      ph.style.display = 'block';
     }
   }
 
