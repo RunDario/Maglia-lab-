@@ -182,8 +182,8 @@
       <div class="schema-viewer" id="schemaBox">
         <span id="placeholderText" style="color:#666; font-size:0.85rem;">Carica foto dello schema</span>
         <div class="schema-wrap" id="schemaWrap" style="display:none;">
-          <img id="schemaImg" alt="Schema" onload="autoFitBar()">
-          <div class="guide-bar" id="guideBar" style="bottom: 1%; height: 14px;"></div>
+          <img id="schemaImg" alt="Schema" onload="onSchemaImageLoad()">
+          <div class="guide-bar" id="guideBar" style="bottom: 0%; height: 14px;"></div>
         </div>
       </div>
 
@@ -290,7 +290,7 @@
 
 <script>
   // Tutto salvato esclusivamente in locale sul dispositivo
-  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v4')) || {
+  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v5')) || {
     currentId: 'proj_1',
     voiceEnabled: true,
     projects: {
@@ -301,6 +301,7 @@
         totalRows: 31,
         offsetPct: 0,
         barHeight: 14,
+        customBarHeight: false,
         zoom: 100,
         rawImgData: null,
         imgData: null,
@@ -316,7 +317,7 @@
 
   function save() {
     try {
-      localStorage.setItem('magliaLabSuite_v4', JSON.stringify(appData));
+      localStorage.setItem('magliaLabSuite_v5', JSON.stringify(appData));
     } catch (e) {
       alert("Spazio locale pieno: prova a rimuovere o ritagliare un'immagine più leggera.");
     }
@@ -325,6 +326,7 @@
   function getCurr() {
     const p = appData.projects[appData.currentId];
     if (!p.instructions) p.instructions = {};
+    if (typeof p.customBarHeight !== 'boolean') p.customBarHeight = false;
     return p;
   }
 
@@ -411,12 +413,18 @@
     document.getElementById('tab-' + tabId).classList.add('active');
     btnEl.classList.add('active');
     if (tabId === 'calc') calcSample();
+    if (tabId === 'counter') updateBar();
   }
 
+  // Salvataggio esplicito di Alt. riga (px) in memoria quando modificato dall'utente
   function cleanNumber(el) {
     el.value = el.value.replace(/[^0-9]/g, '');
     const val = el.value === '' ? 0 : parseInt(el.value, 10);
-    getCurr()[el.id] = val;
+    const p = getCurr();
+    p[el.id] = val;
+    if (el.id === 'barHeight') {
+      p.customBarHeight = true;
+    }
     save();
     updateBar();
   }
@@ -427,7 +435,11 @@
     const minVal = id === 'barHeight' ? 2 : 0;
     const next = Math.max(minVal, currVal + delta);
     el.value = next;
-    getCurr()[id] = next;
+    const p = getCurr();
+    p[id] = next;
+    if (id === 'barHeight') {
+      p.customBarHeight = true;
+    }
     save();
     updateBar();
   }
@@ -502,6 +514,7 @@
       const p = getCurr();
       p.rawImgData = e.target.result;
       p.imgData = e.target.result;
+      p.customBarHeight = false;
       save();
       render();
       openCropper();
@@ -548,7 +561,6 @@
     renderCropHandles();
   }
 
-  // Trascinamento diretto delle linee di ritaglio con dito o mouse
   (function initDragCrop() {
     const stage = document.getElementById('cropStage');
     const topH = document.getElementById('cropTopHandle');
@@ -587,10 +599,10 @@
 
     p.imgData = canvas.toDataURL('image/jpeg', 0.9);
     p.offsetPct = 0;
+    p.customBarHeight = false;
     save();
     closeCropper();
     render();
-    autoFitBar();
   }
 
   function clearImage() {
@@ -603,12 +615,12 @@
     render();
   }
 
-  // Adatta automaticamente l'altezza della barra alla dimensione di una singola riga
-  function autoFitBar() {
+  // Calcola l'altezza iniziale solo se l'utente non ha impostato manualmente Alt. riga (px)
+  function onSchemaImageLoad() {
     const p = getCurr();
     const img = document.getElementById('schemaImg');
     const tot = p.totalRows > 0 ? p.totalRows : 1;
-    if (img.clientHeight > 0 && tot > 0) {
+    if (!p.customBarHeight && img.clientHeight > 0 && tot > 0) {
       const calcPx = Math.max(2, Math.round(img.clientHeight / tot));
       p.barHeight = calcPx;
       document.getElementById('barHeight').value = calcPx;
@@ -622,7 +634,7 @@
     const bar = document.getElementById('guideBar');
     if (!p.imgData) return;
 
-    const h = p.barHeight || 14;
+    const h = Number.isFinite(p.barHeight) && p.barHeight > 0 ? p.barHeight : 14;
     bar.style.height = h + 'px';
 
     const tot = p.totalRows > 0 ? p.totalRows : 1;
@@ -641,7 +653,7 @@
     p.zoom = Math.min(250, Math.max(50, (p.zoom || 100) + delta));
     save();
     render();
-    autoFitBar();
+    updateBar();
   }
 
   function calcSample() {
@@ -671,6 +683,7 @@
       totalRows: 31,
       offsetPct: 0,
       barHeight: 14,
+      customBarHeight: false,
       zoom: 100,
       rawImgData: null,
       imgData: null,
@@ -755,7 +768,7 @@
     document.getElementById('ferroDisplay').textContent = p.ferro;
     document.getElementById('totalRows').value = p.totalRows;
     document.getElementById('offsetPct').value = p.offsetPct;
-    document.getElementById('barHeight').value = p.barHeight || 14;
+    document.getElementById('barHeight').value = p.barHeight;
     document.getElementById('zoomVal').value = (p.zoom || 100) + '%';
 
     const rowNum = getEffectiveRowIndex(p);
@@ -779,7 +792,9 @@
     const img = document.getElementById('schemaImg');
     const ph = document.getElementById('placeholderText');
     if (p.imgData) {
-      img.src = p.imgData;
+      if (img.src !== p.imgData) {
+        img.src = p.imgData;
+      }
       wrap.style.width = (p.zoom || 100) + '%';
       wrap.style.display = 'block';
       ph.style.display = 'none';
