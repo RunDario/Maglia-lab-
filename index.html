@@ -13,19 +13,19 @@
       --text: #f5f2eb;
       --muted: #a39e93;
       --border: #332e29;
-      --green: #4caf50;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 10px 10px 75px 10px; background: var(--bg); color: var(--text); }
-    
-    /* Header */
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .title { font-size: 1.25rem; font-weight: 800; }
-    .subtitle { font-size: 0.72rem; color: var(--muted); }
-    .wake-btn { background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .wake-btn.active { background: #3d321c; border-color: #f4b400; color: #f4b400; }
+    body { margin: 0; padding: 10px 10px 76px 10px; background: var(--bg); color: var(--text); }
 
-    /* Cards & Tabs */
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 8px; }
+    .title { font-size: 1.2rem; font-weight: 800; }
+    .subtitle { font-size: 0.7rem; color: var(--muted); }
+    .header-actions { display: flex; gap: 6px; }
+    .pill-btn { background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 6px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .pill-btn.active { background: #3d321c; border-color: #f4b400; color: #f4b400; }
+
+    /* Tabs & Cards */
     .tab-content { display: none; }
     .tab-content.active { display: block; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
@@ -34,19 +34,42 @@
     .project-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
     .project-select { flex: 1; background: #141210; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.85rem; font-weight: 700; }
     .counter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .big-num { font-size: 3rem; font-weight: 900; min-width: 80px; text-align: center; line-height: 1; }
-    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 12px; padding: 15px 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+    .big-num { font-size: 2.9rem; font-weight: 900; min-width: 76px; text-align: center; line-height: 1; }
+    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 12px; padding: 15px 8px; font-size: 1.15rem; font-weight: 800; cursor: pointer; }
     .btn-main:active { background: var(--accent-dark); transform: scale(0.98); }
-    .sub-btns { display: flex; gap: 8px; margin-top: 8px; }
-    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .sub-btns { display: flex; gap: 6px; margin-top: 8px; }
+    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .btn-sec:active { background: #3a342e; }
     .motif-badge { text-align: center; font-size: 0.8rem; color: var(--accent); margin-top: 5px; font-weight: 600; }
 
+    /* Istruzione riga sincronizzata */
+    .row-instruction-box { background: #141210; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; margin-top: 8px; }
+    .row-instruction-label { font-size: 0.72rem; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; align-items: center; }
+    .row-instruction-input { width: 100%; background: #1f1c19; border: 1px solid var(--border); border-radius: 8px; color: var(--text); padding: 7px 9px; font-size: 0.88rem; }
+
     /* Schema & Guida */
-    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
-    input[type="file"] { font-size: 0.75rem; color: var(--muted); max-width: 75%; }
-    .schema-viewer { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; min-height: 160px; display: flex; align-items: center; justify-content: center; }
-    .schema-viewer img { width: 100%; display: block; }
-    .guide-bar { position: absolute; left: 0; right: 0; height: 14px; background: rgba(230, 57, 70, 0.28); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.15s ease; }
+    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; flex-wrap: wrap; }
+    input[type="file"] { font-size: 0.75rem; color: var(--muted); max-width: 100%; }
+    .schema-viewer { position: relative; width: 100%; overflow: auto; border-radius: 8px; background: #fff; min-height: 160px; max-height: 55vh; display: flex; align-items: center; justify-content: center; }
+    .schema-wrap { position: relative; width: 100%; }
+    .schema-wrap img { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+    .guide-bar { position: absolute; left: 0; right: 0; height: 14px; background: rgba(230, 57, 70, 0.28); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.12s ease; }
+
+    /* Ritaglio rapido integrato */
+    .crop-overlay { display: none; margin-top: 8px; background: #141210; border: 1px solid var(--accent); border-radius: 10px; padding: 10px; }
+    .crop-overlay.active { display: block; }
+    .crop-stage { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; touch-action: none; }
+    .crop-stage img { width: 100%; display: block; user-select: none; -webkit-user-drag: none; }
+    .crop-dim { position: absolute; left: 0; right: 0; background: rgba(0, 0, 0, 0.55); pointer-events: none; }
+    .crop-line { position: absolute; left: 0; right: 0; height: 24px; margin-top: -12px; display: flex; align-items: center; justify-content: space-between; padding: 0 8px; cursor: ns-resize; z-index: 5; }
+    .crop-line::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; }
+    .crop-top-line::before { background: #2196f3; }
+    .crop-bottom-line::before { background: #4caf50; }
+    .crop-tag { position: relative; z-index: 2; font-size: 0.7rem; font-weight: 800; padding: 2px 6px; border-radius: 6px; color: #fff; }
+    .crop-top-line .crop-tag { background: #2196f3; }
+    .crop-bottom-line .crop-tag { background: #4caf50; }
+    .crop-sliders { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; font-size: 0.75rem; color: var(--muted); }
+    .crop-sliders input[type="range"] { width: 100%; }
 
     /* Controlli compatti su 3 colonne */
     .controls-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
@@ -59,7 +82,7 @@
     /* Calcolatore & Form */
     .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .form-group input { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 1rem; font-weight: 700; }
+    .form-group input, textarea { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
     .result-box { background: #2b2723; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
 
     /* Bottom Navigation */
@@ -76,7 +99,10 @@
       <div class="title">🧶 MagliaLab</div>
       <div class="subtitle">by Padovan</div>
     </div>
-    <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()">☀️ Schermo: Normale</button>
+    <div class="header-actions">
+      <button id="voiceBtn" class="pill-btn active" onclick="toggleVoice()">🔊 Voce: ON</button>
+      <button id="wakeLockBtn" class="pill-btn" onclick="toggleWakeLock()">☀️ Schermo</button>
+    </div>
   </div>
 
   <!-- TAB 1: CONTAGIRI + SCHEMA -->
@@ -95,7 +121,19 @@
       <div class="sub-btns">
         <button class="btn-sec" onclick="addFerro(-1)">↩️ -1 Annulla</button>
         <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti Motivo</button>
+        <button class="btn-sec" onclick="speakCurrentRow()">🗣️ Rileggi</button>
         <button class="btn-sec" style="flex:0.6;" onclick="resetCounter()">Azzera</button>
+      </div>
+
+      <!-- ISTRUZIONE RIGA ATTUALE -->
+      <div class="row-instruction-box">
+        <div class="row-instruction-label">
+          <span id="rowInstLabel">Istruzione ferro 0</span>
+          <span style="color:var(--accent); cursor:pointer;" onclick="openBulkInstructions()">📋 Incolla tutte le righe</span>
+        </div>
+        <input type="text" id="rowInstructionInput" class="row-instruction-input"
+               placeholder="Es. 2 dir, 1 gettato, 3 rov (viene letta a voce al click)"
+               oninput="saveCurrentInstruction(this.value)">
       </div>
     </div>
 
@@ -103,13 +141,50 @@
     <div class="card">
       <div class="file-row">
         <input type="file" id="imgInput" accept="image/*" onchange="loadImage(event)">
-        <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="clearImage()">Rimuovi</button>
+        <div style="display:flex; gap:6px;">
+          <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="openCropper()">✂️ Ritaglia</button>
+          <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="clearImage()">Rimuovi</button>
+        </div>
+      </div>
+
+      <!-- RITAGLIO RAPIDO INTEGRATO -->
+      <div id="cropOverlay" class="crop-overlay">
+        <div style="font-size:0.8rem; font-weight:700; margin-bottom:6px; color:var(--accent);">
+          Posiziona INIZIO (ferro 1 in basso) e FINE (ultimo ferro in alto)
+        </div>
+        <div class="crop-stage" id="cropStage">
+          <img id="cropRawImg" alt="Ritaglio schema">
+          <div class="crop-dim" id="cropDimTop" style="top:0;"></div>
+          <div class="crop-dim" id="cropDimBottom" style="bottom:0;"></div>
+          <div class="crop-line crop-top-line" id="cropTopHandle">
+            <span class="crop-tag">FINE (ultimo ferro)</span>
+          </div>
+          <div class="crop-line crop-bottom-line" id="cropBottomHandle">
+            <span class="crop-tag">INIZIO (ferro 1)</span>
+          </div>
+        </div>
+        <div class="crop-sliders">
+          <div>
+            <label>Bordo alto (Fine): <span id="topPctLbl">5%</span></label>
+            <input type="range" id="cropTopRange" min="0" max="85" value="5" oninput="syncCropFromSliders()">
+          </div>
+          <div>
+            <label>Bordo basso (Inizio): <span id="botPctLbl">95%</span></label>
+            <input type="range" id="cropBotRange" min="15" max="100" value="95" oninput="syncCropFromSliders()">
+          </div>
+        </div>
+        <div class="sub-btns">
+          <button class="btn-main" style="padding:9px; font-size:0.88rem;" onclick="applyCrop()">✅ Applica Ritaglio & Calcola</button>
+          <button class="btn-sec" onclick="closeCropper()">Annulla</button>
+        </div>
       </div>
 
       <div class="schema-viewer" id="schemaBox">
         <span id="placeholderText" style="color:#666; font-size:0.85rem;">Carica foto dello schema</span>
-        <img id="schemaImg" style="display:none;" alt="Schema">
-        <div class="guide-bar" id="guideBar" style="display:none; bottom: 1%; height: 14px;"></div>
+        <div class="schema-wrap" id="schemaWrap" style="display:none;">
+          <img id="schemaImg" alt="Schema" onload="autoFitBar()">
+          <div class="guide-bar" id="guideBar" style="bottom: 1%; height: 14px;"></div>
+        </div>
       </div>
 
       <div class="controls-3col">
@@ -125,7 +200,7 @@
           <label>Offset (%)</label>
           <div class="stepper">
             <button onclick="stepValue('offsetPct', -1)">−</button>
-            <input type="text" inputmode="numeric" id="offsetPct" value="1" oninput="cleanNumber(this)">
+            <input type="text" inputmode="numeric" id="offsetPct" value="0" oninput="cleanNumber(this)">
             <button onclick="stepValue('offsetPct', 1)">+</button>
           </div>
         </div>
@@ -141,7 +216,7 @@
     </div>
   </div>
 
-  <!-- TAB 2: CALCOLATORE CAMPIONE & LENTE -->
+  <!-- TAB 2: CALCOLATORE CAMPIONE & ZOOM -->
   <div id="tab-calc" class="tab-content">
     <div class="card">
       <h3 style="margin:0 0 10px 0; font-size:1rem;">📐 Calcolatore Campione 10x10 cm</h3>
@@ -214,45 +289,106 @@
   </nav>
 
 <script>
-  // Stato iniziale salvato solo in locale
-  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v2')) || {
+  // Tutto salvato esclusivamente in locale sul dispositivo
+  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v4')) || {
     currentId: 'proj_1',
+    voiceEnabled: true,
     projects: {
       'proj_1': {
         name: 'Maglione Inverno',
         ferro: 0,
         ripeti: 0,
         totalRows: 31,
-        offsetPct: 1,
+        offsetPct: 0,
         barHeight: 14,
         zoom: 100,
-        imgData: null
+        rawImgData: null,
+        imgData: null,
+        instructions: {}
       }
     }
   };
 
   let wakeLock = null;
+  let cropTopPct = 5;
+  let cropBotPct = 95;
+  let activeHandle = null;
 
   function save() {
-    localStorage.setItem('magliaLabSuite_v2', JSON.stringify(appData));
+    try {
+      localStorage.setItem('magliaLabSuite_v4', JSON.stringify(appData));
+    } catch (e) {
+      alert("Spazio locale pieno: prova a rimuovere o ritagliare un'immagine più leggera.");
+    }
   }
 
   function getCurr() {
-    return appData.projects[appData.currentId];
+    const p = appData.projects[appData.currentId];
+    if (!p.instructions) p.instructions = {};
+    return p;
   }
 
-  // Wake Lock (Schermo sempre attivo)
+  function getEffectiveRowIndex(p) {
+    if (p.ferro <= 0) return 0;
+    if (p.ripeti > 0) {
+      return ((p.ferro - 1) % p.ripeti) + 1;
+    }
+    return p.ferro;
+  }
+
+  function speakText(text) {
+    if (!appData.voiceEnabled || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'it-IT';
+    utter.rate = 1.02;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function speakCurrentRow() {
+    const p = getCurr();
+    const rowNum = getEffectiveRowIndex(p);
+    const desc = p.instructions[rowNum] || '';
+    const msg = desc ? `Ferro ${p.ferro}: ${desc}` : `Ferro ${p.ferro}`;
+    const prevVoice = appData.voiceEnabled;
+    appData.voiceEnabled = true;
+    speakText(msg);
+    appData.voiceEnabled = prevVoice;
+  }
+
+  function toggleVoice() {
+    appData.voiceEnabled = !appData.voiceEnabled;
+    save();
+    renderVoiceBtn();
+    if (appData.voiceEnabled) {
+      speakText("Voce attiva");
+    } else if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  }
+
+  function renderVoiceBtn() {
+    const btn = document.getElementById('voiceBtn');
+    if (appData.voiceEnabled) {
+      btn.textContent = '🔊 Voce: ON';
+      btn.classList.add('active');
+    } else {
+      btn.textContent = '🔇 Voce: OFF';
+      btn.classList.remove('active');
+    }
+  }
+
   async function toggleWakeLock() {
     const btn = document.getElementById('wakeLockBtn');
     if (!wakeLock) {
       try {
         if ('wakeLock' in navigator) {
           wakeLock = await navigator.wakeLock.request('screen');
-          btn.textContent = '🔆 Schermo: Sempre Attivo';
+          btn.textContent = '🔆 Attivo';
           btn.classList.add('active');
           wakeLock.addEventListener('release', () => {
             wakeLock = null;
-            btn.textContent = '☀️ Schermo: Normale';
+            btn.textContent = '☀️ Schermo';
             btn.classList.remove('active');
           });
         } else {
@@ -264,12 +400,11 @@
     } else {
       await wakeLock.release();
       wakeLock = null;
-      btn.textContent = '☀️ Schermo: Normale';
+      btn.textContent = '☀️ Schermo';
       btn.classList.remove('active');
     }
   }
 
-  // Navigazione Tabs
   function switchTab(tabId, btnEl) {
     document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
@@ -278,7 +413,6 @@
     if (tabId === 'calc') calcSample();
   }
 
-  // Gestione numeri (permette di cancellare tutto fino a vuoto / 0)
   function cleanNumber(el) {
     el.value = el.value.replace(/[^0-9]/g, '');
     const val = el.value === '' ? 0 : parseInt(el.value, 10);
@@ -290,7 +424,7 @@
   function stepValue(id, delta) {
     const el = document.getElementById(id);
     const currVal = el.value === '' ? 0 : parseInt(el.value, 10);
-    const minVal = id === 'barHeight' ? 4 : 0;
+    const minVal = id === 'barHeight' ? 2 : 0;
     const next = Math.max(minVal, currVal + delta);
     el.value = next;
     getCurr()[id] = next;
@@ -298,12 +432,47 @@
     updateBar();
   }
 
-  // Contagiri
   function addFerro(delta) {
     const p = getCurr();
     p.ferro = Math.max(0, p.ferro + delta);
     save();
     render();
+    if (delta > 0 && p.ferro > 0) {
+      const rowNum = getEffectiveRowIndex(p);
+      const desc = p.instructions[rowNum] || '';
+      const spoken = desc ? `Ferro ${p.ferro}. ${desc}` : `Ferro ${p.ferro}`;
+      speakText(spoken);
+    }
+  }
+
+  function saveCurrentInstruction(val) {
+    const p = getCurr();
+    const rowNum = getEffectiveRowIndex(p);
+    if (rowNum > 0) {
+      p.instructions[rowNum] = val;
+      save();
+    }
+  }
+
+  function openBulkInstructions() {
+    const p = getCurr();
+    const maxRows = Math.max(p.totalRows || 1, p.ripeti || 0, 10);
+    const currentLines = [];
+    for (let i = 1; i <= maxRows; i++) {
+      currentLines.push(p.instructions[i] || '');
+    }
+    const input = prompt(
+      `Incolla le istruzioni una per riga (riga 1 = ferro 1, fino a ${maxRows}):`,
+      currentLines.join('\n')
+    );
+    if (input !== null) {
+      input.split('\n').forEach((line, idx) => {
+        const cleaned = line.trim();
+        if (cleaned) p.instructions[idx + 1] = cleaned;
+      });
+      save();
+      render();
+    }
   }
 
   function setRipeti() {
@@ -324,24 +493,128 @@
     }
   }
 
-  // Immagine e Barra Guida
+  // Caricamento foto + apertura automatica del ritaglio rapido
   function loadImage(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
-      getCurr().imgData = e.target.result;
+      const p = getCurr();
+      p.rawImgData = e.target.result;
+      p.imgData = e.target.result;
       save();
       render();
+      openCropper();
     };
     reader.readAsDataURL(file);
   }
 
+  function openCropper() {
+    const p = getCurr();
+    const src = p.rawImgData || p.imgData;
+    if (!src) {
+      alert("Prima carica una foto dello schema.");
+      return;
+    }
+    cropTopPct = 5;
+    cropBotPct = 95;
+    document.getElementById('cropRawImg').src = src;
+    document.getElementById('cropOverlay').classList.add('active');
+    renderCropHandles();
+  }
+
+  function closeCropper() {
+    document.getElementById('cropOverlay').classList.remove('active');
+  }
+
+  function renderCropHandles() {
+    cropTopPct = Math.max(0, Math.min(cropBotPct - 5, cropTopPct));
+    cropBotPct = Math.min(100, Math.max(cropTopPct + 5, cropBotPct));
+
+    document.getElementById('cropTopHandle').style.top = cropTopPct + '%';
+    document.getElementById('cropBottomHandle').style.top = cropBotPct + '%';
+    document.getElementById('cropDimTop').style.height = cropTopPct + '%';
+    document.getElementById('cropDimBottom').style.height = (100 - cropBotPct) + '%';
+
+    document.getElementById('cropTopRange').value = cropTopPct;
+    document.getElementById('cropBotRange').value = cropBotPct;
+    document.getElementById('topPctLbl').textContent = Math.round(cropTopPct) + '%';
+    document.getElementById('botPctLbl').textContent = Math.round(cropBotPct) + '%';
+  }
+
+  function syncCropFromSliders() {
+    cropTopPct = parseFloat(document.getElementById('cropTopRange').value);
+    cropBotPct = parseFloat(document.getElementById('cropBotRange').value);
+    renderCropHandles();
+  }
+
+  // Trascinamento diretto delle linee di ritaglio con dito o mouse
+  (function initDragCrop() {
+    const stage = document.getElementById('cropStage');
+    const topH = document.getElementById('cropTopHandle');
+    const botH = document.getElementById('cropBottomHandle');
+
+    topH.addEventListener('pointerdown', (e) => { e.preventDefault(); activeHandle = 'top'; });
+    botH.addEventListener('pointerdown', (e) => { e.preventDefault(); activeHandle = 'bot'; });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!activeHandle) return;
+      const rect = stage.getBoundingClientRect();
+      if (!rect.height) return;
+      const pct = ((e.clientY - rect.top) / rect.height) * 100;
+      if (activeHandle === 'top') cropTopPct = pct;
+      if (activeHandle === 'bot') cropBotPct = pct;
+      renderCropHandles();
+    });
+
+    window.addEventListener('pointerup', () => { activeHandle = null; });
+  })();
+
+  function applyCrop() {
+    const p = getCurr();
+    const rawImg = document.getElementById('cropRawImg');
+    if (!rawImg.naturalHeight) return;
+
+    const canvas = document.createElement('canvas');
+    const sy = Math.round((cropTopPct / 100) * rawImg.naturalHeight);
+    const ey = Math.round((cropBotPct / 100) * rawImg.naturalHeight);
+    const sh = Math.max(10, ey - sy);
+
+    canvas.width = rawImg.naturalWidth;
+    canvas.height = sh;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(rawImg, 0, sy, rawImg.naturalWidth, sh, 0, 0, canvas.width, sh);
+
+    p.imgData = canvas.toDataURL('image/jpeg', 0.9);
+    p.offsetPct = 0;
+    save();
+    closeCropper();
+    render();
+    autoFitBar();
+  }
+
   function clearImage() {
-    getCurr().imgData = null;
+    const p = getCurr();
+    p.imgData = null;
+    p.rawImgData = null;
     document.getElementById('imgInput').value = '';
+    closeCropper();
     save();
     render();
+  }
+
+  // Adatta automaticamente l'altezza della barra alla dimensione di una singola riga
+  function autoFitBar() {
+    const p = getCurr();
+    const img = document.getElementById('schemaImg');
+    const tot = p.totalRows > 0 ? p.totalRows : 1;
+    if (img.clientHeight > 0 && tot > 0) {
+      const calcPx = Math.max(2, Math.round(img.clientHeight / tot));
+      p.barHeight = calcPx;
+      document.getElementById('barHeight').value = calcPx;
+      save();
+    }
+    updateBar();
   }
 
   function updateBar() {
@@ -349,16 +622,18 @@
     const bar = document.getElementById('guideBar');
     if (!p.imgData) return;
 
-    bar.style.height = (p.barHeight || 14) + 'px';
+    const h = p.barHeight || 14;
+    bar.style.height = h + 'px';
+
     const tot = p.totalRows > 0 ? p.totalRows : 1;
     const currentRow = p.ripeti > 0
       ? ((p.ferro - 1 + p.ripeti) % p.ripeti)
       : (p.ferro > 0 ? p.ferro - 1 : 0);
 
-    const usableSpan = 96 - p.offsetPct;
+    const usableSpan = 100 - p.offsetPct;
     const stepPct = usableSpan / tot;
     const bottomPos = p.offsetPct + (Math.max(0, currentRow) * stepPct);
-    bar.style.bottom = Math.min(98, Math.max(0, bottomPos)) + '%';
+    bar.style.bottom = Math.min(99, Math.max(0, bottomPos)) + '%';
   }
 
   function changeZoom(delta) {
@@ -366,9 +641,9 @@
     p.zoom = Math.min(250, Math.max(50, (p.zoom || 100) + delta));
     save();
     render();
+    autoFitBar();
   }
 
-  // Calcolatore campione
   function calcSample() {
     const cm = parseFloat(document.getElementById('cMaglie').value) || 0;
     const cf = parseFloat(document.getElementById('cFerri').value) || 0;
@@ -385,7 +660,6 @@
     `;
   }
 
-  // Gestione Progetti
   function newProject() {
     const name = prompt("Nome del nuovo progetto:", "Nuovo Lavoro");
     if (!name) return;
@@ -395,10 +669,12 @@
       ferro: 0,
       ripeti: 0,
       totalRows: 31,
-      offsetPct: 1,
+      offsetPct: 0,
       barHeight: 14,
       zoom: 100,
-      imgData: null
+      rawImgData: null,
+      imgData: null,
+      instructions: {}
     };
     appData.currentId = id;
     save();
@@ -435,7 +711,6 @@
     }
   }
 
-  // Backup JSON
   function exportBackup() {
     const blob = new Blob([JSON.stringify(appData)], { type: 'application/json' });
     const a = document.createElement('a');
@@ -465,6 +740,7 @@
   }
 
   function render() {
+    renderVoiceBtn();
     const p = getCurr();
     const sel = document.getElementById('projectSelect');
     sel.innerHTML = '';
@@ -482,6 +758,13 @@
     document.getElementById('barHeight').value = p.barHeight || 14;
     document.getElementById('zoomVal').value = (p.zoom || 100) + '%';
 
+    const rowNum = getEffectiveRowIndex(p);
+    document.getElementById('rowInstLabel').textContent =
+      p.ripeti > 0 && p.ferro > 0
+        ? `Istruzione ferro ${p.ferro} (motivo riga ${rowNum})`
+        : `Istruzione ferro ${p.ferro}`;
+    document.getElementById('rowInstructionInput').value = rowNum > 0 ? (p.instructions[rowNum] || '') : '';
+
     const motifEl = document.getElementById('motifInfo');
     if (p.ripeti > 0 && p.ferro > 0) {
       const pos = ((p.ferro - 1) % p.ripeti) + 1;
@@ -492,19 +775,17 @@
       motifEl.textContent = 'Motivo: libero';
     }
 
+    const wrap = document.getElementById('schemaWrap');
     const img = document.getElementById('schemaImg');
-    const bar = document.getElementById('guideBar');
     const ph = document.getElementById('placeholderText');
     if (p.imgData) {
       img.src = p.imgData;
-      img.style.width = (p.zoom || 100) + '%';
-      img.style.display = 'block';
-      bar.style.display = 'block';
+      wrap.style.width = (p.zoom || 100) + '%';
+      wrap.style.display = 'block';
       ph.style.display = 'none';
       updateBar();
     } else {
-      img.style.display = 'none';
-      bar.style.display = 'none';
+      wrap.style.display = 'none';
       ph.style.display = 'block';
     }
   }
