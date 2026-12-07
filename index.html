@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>MagliaLab - Contagiri & Schema</title>
+  <title>MagliaLab - by Padovan</title>
   <style>
     :root {
       --bg: #141210;
@@ -13,34 +13,60 @@
       --text: #f5f2eb;
       --muted: #a39e93;
       --border: #332e29;
+      --green: #4caf50;
     }
     * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 12px; background: var(--bg); color: var(--text); }
-    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .title { font-size: 1.3rem; font-weight: 800; }
-    .subtitle { font-size: 0.75rem; color: var(--muted); }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px; margin-bottom: 12px; }
+    body { margin: 0; padding: 10px 10px 75px 10px; background: var(--bg); color: var(--text); }
+    
+    /* Header */
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .title { font-size: 1.25rem; font-weight: 800; }
+    .subtitle { font-size: 0.72rem; color: var(--muted); }
+    .wake-btn { background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 20px; padding: 6px 12px; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .wake-btn.active { background: #3d321c; border-color: #f4b400; color: #f4b400; }
+
+    /* Cards & Tabs */
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px; margin-bottom: 10px; }
+
+    /* Contagiri */
+    .project-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 6px; }
+    .project-select { flex: 1; background: #141210; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 8px; font-size: 0.85rem; font-weight: 700; }
     .counter-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .big-num { font-size: 3.2rem; font-weight: 900; min-width: 85px; text-align: center; }
-    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 14px; padding: 18px 10px; font-size: 1.25rem; font-weight: 800; cursor: pointer; }
+    .big-num { font-size: 3rem; font-weight: 900; min-width: 80px; text-align: center; line-height: 1; }
+    .btn-main { flex: 1; background: var(--accent); color: #141210; border: none; border-radius: 12px; padding: 15px 8px; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
     .btn-main:active { background: var(--accent-dark); transform: scale(0.98); }
-    .sub-btns { display: flex; gap: 8px; margin-top: 10px; }
-    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 0.9rem; font-weight: 600; cursor: pointer; }
-    .motif-badge { text-align: center; font-size: 0.85rem; color: var(--accent); margin-top: 6px; font-weight: 600; }
-    
-    /* Sezione Schema subito sotto */
-    .schema-viewer { position: relative; width: 100%; overflow: hidden; border-radius: 10px; background: #fff; margin-top: 8px; min-height: 180px; display: flex; align-items: center; justify-content: center; }
+    .sub-btns { display: flex; gap: 8px; margin-top: 8px; }
+    .btn-sec { flex: 1; background: #2b2723; color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
+    .motif-badge { text-align: center; font-size: 0.8rem; color: var(--accent); margin-top: 5px; font-weight: 600; }
+
+    /* Schema & Guida */
+    .file-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 6px; }
+    input[type="file"] { font-size: 0.75rem; color: var(--muted); max-width: 75%; }
+    .schema-viewer { position: relative; width: 100%; overflow: hidden; border-radius: 8px; background: #fff; min-height: 160px; display: flex; align-items: center; justify-content: center; }
     .schema-viewer img { width: 100%; display: block; }
-    .guide-bar { position: absolute; left: 0; right: 0; height: 18px; background: rgba(217, 119, 87, 0.35); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.2s ease; }
-    
-    .controls-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
-    .control-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
-    .stepper { display: flex; align-items: center; background: #141210; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
-    .stepper button { background: #2b2723; color: var(--text); border: none; width: 38px; height: 40px; font-size: 1.2rem; font-weight: bold; cursor: pointer; }
+    .guide-bar { position: absolute; left: 0; right: 0; height: 14px; background: rgba(230, 57, 70, 0.28); border-top: 2px solid #e63946; border-bottom: 2px solid #e63946; pointer-events: none; transition: bottom 0.15s ease; }
+
+    /* Controlli compatti su 3 colonne */
+    .controls-3col { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .ctrl-box label { display: block; font-size: 0.68rem; color: var(--muted); margin-bottom: 3px; text-align: center; white-space: nowrap; }
+    .stepper { display: flex; align-items: center; background: #141210; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .stepper button { background: #2b2723; color: var(--text); border: none; width: 28px; height: 34px; font-size: 1.05rem; font-weight: bold; cursor: pointer; padding: 0; }
     .stepper button:active { background: var(--accent); color: #141210; }
-    .stepper input { width: 100%; background: transparent; border: none; color: var(--text); text-align: center; font-size: 1rem; font-weight: 700; outline: none; }
-    .file-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
-    input[type="file"] { font-size: 0.8rem; color: var(--muted); width: 100%; }
+    .stepper input { width: 100%; min-width: 0; background: transparent; border: none; color: var(--text); text-align: center; font-size: 0.88rem; font-weight: 700; outline: none; padding: 0; }
+
+    /* Calcolatore & Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+    .form-group label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; }
+    .form-group input { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 1rem; font-weight: 700; }
+    .result-box { background: #2b2723; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; line-height: 1.5; }
+
+    /* Bottom Navigation */
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1715; border-top: 1px solid var(--border); display: flex; height: 60px; z-index: 100; }
+    .nav-item { flex: 1; background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; cursor: pointer; gap: 3px; }
+    .nav-item.active { color: var(--accent); }
+    .nav-icon { font-size: 1.2rem; }
   </style>
 </head>
 <body>
@@ -50,142 +76,418 @@
       <div class="title">🧶 MagliaLab</div>
       <div class="subtitle">by Padovan</div>
     </div>
-    <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="resetAll()">Azzera</button>
+    <button id="wakeLockBtn" class="wake-btn" onclick="toggleWakeLock()">☀️ Schermo: Normale</button>
   </div>
 
-  <!-- CONTAGIRI COMPATTO -->
-  <div class="card">
-    <div class="counter-row">
-      <div class="big-num" id="ferroDisplay">0</div>
-      <button class="btn-main" onclick="addFerro(1)">+ 1 FERRO</button>
-    </div>
-    <div class="motif-badge" id="motifInfo">Motivo: libero</div>
-    <div class="sub-btns">
-      <button class="btn-sec" onclick="addFerro(-1)">↩️ -1 Annulla</button>
-      <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti Motivo</button>
-    </div>
-  </div>
-
-  <!-- SCHEMA SUBITO VISIBILE -->
-  <div class="card">
-    <div class="file-row">
-      <input type="file" id="imgInput" accept="image/*" onchange="loadImage(event)">
-    </div>
-
-    <div class="schema-viewer" id="schemaBox">
-      <span id="placeholderText" style="color:#666; font-size:0.9rem;">Carica foto dello schema</span>
-      <img id="schemaImg" style="display:none;" alt="Schema">
-      <div class="guide-bar" id="guideBar" style="display:none; bottom: 10%;"></div>
-    </div>
-
-    <div class="controls-grid">
-      <div class="control-group">
-        <label>Ferri totali schema</label>
-        <div class="stepper">
-          <button onclick="stepValue('totalRows', -1)">−</button>
-          <input type="text" inputmode="numeric" id="totalRows" value="31" oninput="cleanNumber(this)" onchange="updateBar()">
-          <button onclick="stepValue('totalRows', 1)">+</button>
-        </div>
+  <!-- TAB 1: CONTAGIRI + SCHEMA -->
+  <div id="tab-counter" class="tab-content active">
+    <div class="card">
+      <div class="project-bar">
+        <select id="projectSelect" class="project-select" onchange="switchProject()"></select>
+        <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="newProject()">+ Nuovo</button>
       </div>
-      <div class="control-group">
-        <label>Offset altezza (%)</label>
-        <div class="stepper">
-          <button onclick="stepValue('offsetPct', -1)">−</button>
-          <input type="text" inputmode="numeric" id="offsetPct" value="10" oninput="cleanNumber(this)" onchange="updateBar()">
-          <button onclick="stepValue('offsetPct', 1)">+</button>
-        </div>
+
+      <div class="counter-row">
+        <div class="big-num" id="ferroDisplay">0</div>
+        <button class="btn-main" onclick="addFerro(1)">+ 1 FERRO</button>
+      </div>
+      <div class="motif-badge" id="motifInfo">Motivo: libero</div>
+      <div class="sub-btns">
+        <button class="btn-sec" onclick="addFerro(-1)">↩️ -1 Annulla</button>
+        <button class="btn-sec" onclick="setRipeti()">🔄 Ripeti Motivo</button>
+        <button class="btn-sec" style="flex:0.6;" onclick="resetCounter()">Azzera</button>
       </div>
     </div>
+
+    <!-- SCHEMA SUBITO SOTTO -->
+    <div class="card">
+      <div class="file-row">
+        <input type="file" id="imgInput" accept="image/*" onchange="loadImage(event)">
+        <button class="btn-sec" style="flex:0; padding:5px 8px; font-size:0.72rem;" onclick="clearImage()">Rimuovi</button>
+      </div>
+
+      <div class="schema-viewer" id="schemaBox">
+        <span id="placeholderText" style="color:#666; font-size:0.85rem;">Carica foto dello schema</span>
+        <img id="schemaImg" style="display:none;" alt="Schema">
+        <div class="guide-bar" id="guideBar" style="display:none; bottom: 1%; height: 14px;"></div>
+      </div>
+
+      <div class="controls-3col">
+        <div class="ctrl-box">
+          <label>Ferri schema</label>
+          <div class="stepper">
+            <button onclick="stepValue('totalRows', -1)">−</button>
+            <input type="text" inputmode="numeric" id="totalRows" value="31" oninput="cleanNumber(this)">
+            <button onclick="stepValue('totalRows', 1)">+</button>
+          </div>
+        </div>
+        <div class="ctrl-box">
+          <label>Offset (%)</label>
+          <div class="stepper">
+            <button onclick="stepValue('offsetPct', -1)">−</button>
+            <input type="text" inputmode="numeric" id="offsetPct" value="1" oninput="cleanNumber(this)">
+            <button onclick="stepValue('offsetPct', 1)">+</button>
+          </div>
+        </div>
+        <div class="ctrl-box">
+          <label>Alt. riga (px)</label>
+          <div class="stepper">
+            <button onclick="stepValue('barHeight', -1)">−</button>
+            <input type="text" inputmode="numeric" id="barHeight" value="14" oninput="cleanNumber(this)">
+            <button onclick="stepValue('barHeight', 1)">+</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
+
+  <!-- TAB 2: CALCOLATORE CAMPIONE & LENTE -->
+  <div id="tab-calc" class="tab-content">
+    <div class="card">
+      <h3 style="margin:0 0 10px 0; font-size:1rem;">📐 Calcolatore Campione 10x10 cm</h3>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Maglie in 10 cm</label>
+          <input type="number" id="cMaglie" value="20" oninput="calcSample()">
+        </div>
+        <div class="form-group">
+          <label>Ferri in 10 cm</label>
+          <input type="number" id="cFerri" value="26" oninput="calcSample()">
+        </div>
+        <div class="form-group">
+          <label>Larghezza lavoro (cm)</label>
+          <input type="number" id="tLargh" value="50" oninput="calcSample()">
+        </div>
+        <div class="form-group">
+          <label>Altezza lavoro (cm)</label>
+          <input type="number" id="tAlt" value="60" oninput="calcSample()">
+        </div>
+      </div>
+      <div class="result-box" id="calcResult">
+        Inserisci i dati del campione per calcolare maglie e ferri.
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0; font-size:1rem;">🔍 Zoom Schema</h3>
+      <p style="font-size:0.8rem; color:var(--muted); margin:0 0 8px 0;">Regola l'ingrandimento dell'immagine dello schema nella scheda Contagiri.</p>
+      <div class="stepper" style="max-width: 180px;">
+        <button onclick="changeZoom(-10)">−</button>
+        <input type="text" id="zoomVal" value="100%" readonly>
+        <button onclick="changeZoom(10)">+</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 3: PROGETTI & BACKUP -->
+  <div id="tab-projects" class="tab-content">
+    <div class="card">
+      <h3 style="margin:0 0 10px 0; font-size:1rem;">📁 Gestione Progetti & Backup</h3>
+      <button class="btn-main" style="width:100%; padding:12px; font-size:1rem; margin-bottom:10px;" onclick="newProject()">+ Crea Nuovo Progetto</button>
+      <button class="btn-sec" style="width:100%; margin-bottom:8px;" onclick="renameProject()">✏️ Rinomina Progetto Attuale</button>
+      <button class="btn-sec" style="width:100%; margin-bottom:14px; color:#ff6b6b;" onclick="deleteProject()">🗑️ Elimina Progetto Attuale</button>
+
+      <hr style="border:0; border-top:1px solid var(--border); margin:12px 0;">
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:8px;">Salva o ripristina tutti i tuoi lavori in locale (file JSON):</p>
+      <div class="sub-btns">
+        <button class="btn-sec" onclick="exportBackup()">💾 Esporta Backup</button>
+        <button class="btn-sec" onclick="document.getElementById('importFile').click()">📂 Importa Backup</button>
+        <input type="file" id="importFile" accept=".json" style="display:none;" onchange="importBackup(event)">
+      </div>
+    </div>
+  </div>
+
+  <!-- BARRA DI NAVIGAZIONE IN BASSO -->
+  <nav class="bottom-nav">
+    <button class="nav-item active" onclick="switchTab('counter', this)">
+      <span class="nav-icon">🔢</span>
+      <span>Contagiri</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('calc', this)">
+      <span class="nav-icon">📐</span>
+      <span>Campione & Zoom</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('projects', this)">
+      <span class="nav-icon">📁</span>
+      <span>Progetti</span>
+    </button>
+  </nav>
 
 <script>
-  let state = JSON.parse(localStorage.getItem('magliaLabData')) || {
-    ferro: 0,
-    ripeti: 0,
-    totalRows: 31,
-    offsetPct: 10,
-    imgData: null
+  // Stato iniziale salvato solo in locale
+  let appData = JSON.parse(localStorage.getItem('magliaLabSuite_v2')) || {
+    currentId: 'proj_1',
+    projects: {
+      'proj_1': {
+        name: 'Maglione Inverno',
+        ferro: 0,
+        ripeti: 0,
+        totalRows: 31,
+        offsetPct: 1,
+        barHeight: 14,
+        zoom: 100,
+        imgData: null
+      }
+    }
   };
 
-  function saveState() {
-    localStorage.setItem('magliaLabData', JSON.stringify(state));
+  let wakeLock = null;
+
+  function save() {
+    localStorage.setItem('magliaLabSuite_v2', JSON.stringify(appData));
   }
 
+  function getCurr() {
+    return appData.projects[appData.currentId];
+  }
+
+  // Wake Lock (Schermo sempre attivo)
+  async function toggleWakeLock() {
+    const btn = document.getElementById('wakeLockBtn');
+    if (!wakeLock) {
+      try {
+        if ('wakeLock' in navigator) {
+          wakeLock = await navigator.wakeLock.request('screen');
+          btn.textContent = '🔆 Schermo: Sempre Attivo';
+          btn.classList.add('active');
+          wakeLock.addEventListener('release', () => {
+            wakeLock = null;
+            btn.textContent = '☀️ Schermo: Normale';
+            btn.classList.remove('active');
+          });
+        } else {
+          alert('Il tuo browser non supporta il blocco schermo automatico.');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    } else {
+      await wakeLock.release();
+      wakeLock = null;
+      btn.textContent = '☀️ Schermo: Normale';
+      btn.classList.remove('active');
+    }
+  }
+
+  // Navigazione Tabs
+  function switchTab(tabId, btnEl) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    btnEl.classList.add('active');
+    if (tabId === 'calc') calcSample();
+  }
+
+  // Gestione numeri (permette di cancellare tutto fino a vuoto / 0)
   function cleanNumber(el) {
-    // Permette di svuotare completamente il campo o inserire 0 senza blocchi
     el.value = el.value.replace(/[^0-9]/g, '');
     const val = el.value === '' ? 0 : parseInt(el.value, 10);
-    state[el.id] = val;
-    saveState();
+    getCurr()[el.id] = val;
+    save();
     updateBar();
   }
 
   function stepValue(id, delta) {
     const el = document.getElementById(id);
-    let current = el.value === '' ? 0 : parseInt(el.value, 10);
-    let next = Math.max(0, current + delta);
+    const currVal = el.value === '' ? 0 : parseInt(el.value, 10);
+    const minVal = id === 'barHeight' ? 4 : 0;
+    const next = Math.max(minVal, currVal + delta);
     el.value = next;
-    state[id] = next;
-    saveState();
+    getCurr()[id] = next;
+    save();
     updateBar();
   }
 
+  // Contagiri
   function addFerro(delta) {
-    state.ferro = Math.max(0, state.ferro + delta);
-    saveState();
+    const p = getCurr();
+    p.ferro = Math.max(0, p.ferro + delta);
+    save();
     render();
   }
 
   function setRipeti() {
-    const val = prompt("Ogni quanti ferri si ripete il motivo? (0 per togliere)", state.ripeti);
+    const p = getCurr();
+    const val = prompt("Ogni quanti ferri si ripete il motivo? (0 per togliere)", p.ripeti);
     if (val !== null) {
-      state.ripeti = Math.max(0, parseInt(val, 10) || 0);
-      saveState();
+      p.ripeti = Math.max(0, parseInt(val, 10) || 0);
+      save();
       render();
     }
   }
 
-  function resetAll() {
+  function resetCounter() {
     if (confirm("Vuoi azzerare il conteggio dei ferri?")) {
-      state.ferro = 0;
-      saveState();
+      getCurr().ferro = 0;
+      save();
       render();
     }
   }
 
+  // Immagine e Barra Guida
   function loadImage(event) {
     const file = event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
-      state.imgData = e.target.result;
-      saveState();
+      getCurr().imgData = e.target.result;
+      save();
       render();
     };
     reader.readAsDataURL(file);
   }
 
+  function clearImage() {
+    getCurr().imgData = null;
+    document.getElementById('imgInput').value = '';
+    save();
+    render();
+  }
+
   function updateBar() {
+    const p = getCurr();
     const bar = document.getElementById('guideBar');
-    if (!state.imgData) return;
-    const tot = state.totalRows > 0 ? state.totalRows : 1;
-    const currentInMotif = state.ripeti > 0 ? ((state.ferro - 1 + state.ripeti) % state.ripeti) : (state.ferro > 0 ? state.ferro - 1 : 0);
-    const stepPct = (80 - state.offsetPct) / tot;
-    const bottomPos = state.offsetPct + (Math.max(0, currentInMotif) * stepPct);
-    bar.style.bottom = Math.min(92, Math.max(0, bottomPos)) + '%';
+    if (!p.imgData) return;
+
+    bar.style.height = (p.barHeight || 14) + 'px';
+    const tot = p.totalRows > 0 ? p.totalRows : 1;
+    const currentRow = p.ripeti > 0
+      ? ((p.ferro - 1 + p.ripeti) % p.ripeti)
+      : (p.ferro > 0 ? p.ferro - 1 : 0);
+
+    const usableSpan = 96 - p.offsetPct;
+    const stepPct = usableSpan / tot;
+    const bottomPos = p.offsetPct + (Math.max(0, currentRow) * stepPct);
+    bar.style.bottom = Math.min(98, Math.max(0, bottomPos)) + '%';
+  }
+
+  function changeZoom(delta) {
+    const p = getCurr();
+    p.zoom = Math.min(250, Math.max(50, (p.zoom || 100) + delta));
+    save();
+    render();
+  }
+
+  // Calcolatore campione
+  function calcSample() {
+    const cm = parseFloat(document.getElementById('cMaglie').value) || 0;
+    const cf = parseFloat(document.getElementById('cFerri').value) || 0;
+    const tl = parseFloat(document.getElementById('tLargh').value) || 0;
+    const ta = parseFloat(document.getElementById('tAlt').value) || 0;
+
+    const maglieTot = Math.round((cm / 10) * tl);
+    const ferriTot = Math.round((cf / 10) * ta);
+
+    document.getElementById('calcResult').innerHTML = `
+      <strong>Risultato per ${tl} x ${ta} cm:</strong><br>
+      🧶 Avvia <strong>${maglieTot} maglie</strong><br>
+      📏 Lavora per <strong>${ferriTot} ferri</strong>
+    `;
+  }
+
+  // Gestione Progetti
+  function newProject() {
+    const name = prompt("Nome del nuovo progetto:", "Nuovo Lavoro");
+    if (!name) return;
+    const id = 'proj_' + Date.now();
+    appData.projects[id] = {
+      name: name,
+      ferro: 0,
+      ripeti: 0,
+      totalRows: 31,
+      offsetPct: 1,
+      barHeight: 14,
+      zoom: 100,
+      imgData: null
+    };
+    appData.currentId = id;
+    save();
+    render();
+  }
+
+  function switchProject() {
+    appData.currentId = document.getElementById('projectSelect').value;
+    save();
+    render();
+  }
+
+  function renameProject() {
+    const p = getCurr();
+    const name = prompt("Nuovo nome:", p.name);
+    if (name) {
+      p.name = name;
+      save();
+      render();
+    }
+  }
+
+  function deleteProject() {
+    const keys = Object.keys(appData.projects);
+    if (keys.length <= 1) {
+      alert("Devi mantenere almeno un progetto.");
+      return;
+    }
+    if (confirm("Eliminare definitivamente questo progetto?")) {
+      delete appData.projects[appData.currentId];
+      appData.currentId = Object.keys(appData.projects)[0];
+      save();
+      render();
+    }
+  }
+
+  // Backup JSON
+  function exportBackup() {
+    const blob = new Blob([JSON.stringify(appData)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'MagliaLab_Backup.json';
+    a.click();
+  }
+
+  function importBackup(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      try {
+        const parsed = JSON.parse(e.target.result);
+        if (parsed && parsed.projects) {
+          appData = parsed;
+          save();
+          render();
+          alert("Backup ripristinato!");
+        }
+      } catch (err) {
+        alert("File non valido.");
+      }
+    };
+    reader.readAsText(file);
   }
 
   function render() {
-    document.getElementById('ferroDisplay').textContent = state.ferro;
-    document.getElementById('totalRows').value = state.totalRows;
-    document.getElementById('offsetPct').value = state.offsetPct;
+    const p = getCurr();
+    const sel = document.getElementById('projectSelect');
+    sel.innerHTML = '';
+    for (const [id, proj] of Object.entries(appData.projects)) {
+      const opt = document.createElement('option');
+      opt.value = id;
+      opt.textContent = `${proj.name} (Ferro ${proj.ferro})`;
+      if (id === appData.currentId) opt.selected = true;
+      sel.appendChild(opt);
+    }
+
+    document.getElementById('ferroDisplay').textContent = p.ferro;
+    document.getElementById('totalRows').value = p.totalRows;
+    document.getElementById('offsetPct').value = p.offsetPct;
+    document.getElementById('barHeight').value = p.barHeight || 14;
+    document.getElementById('zoomVal').value = (p.zoom || 100) + '%';
 
     const motifEl = document.getElementById('motifInfo');
-    if (state.ripeti > 0 && state.ferro > 0) {
-      const pos = ((state.ferro - 1) % state.ripeti) + 1;
-      motifEl.textContent = `Motivo ${state.ripeti} ferri: ferro ${pos} di ${state.ripeti}`;
-    } else if (state.ripeti > 0) {
-      motifEl.textContent = `Motivo impostato: ${state.ripeti} ferri`;
+    if (p.ripeti > 0 && p.ferro > 0) {
+      const pos = ((p.ferro - 1) % p.ripeti) + 1;
+      motifEl.textContent = `Motivo ${p.ripeti} ferri: ferro ${pos} di ${p.ripeti}`;
+    } else if (p.ripeti > 0) {
+      motifEl.textContent = `Motivo impostato: ${p.ripeti} ferri`;
     } else {
       motifEl.textContent = 'Motivo: libero';
     }
@@ -193,12 +495,17 @@
     const img = document.getElementById('schemaImg');
     const bar = document.getElementById('guideBar');
     const ph = document.getElementById('placeholderText');
-    if (state.imgData) {
-      img.src = state.imgData;
+    if (p.imgData) {
+      img.src = p.imgData;
+      img.style.width = (p.zoom || 100) + '%';
       img.style.display = 'block';
       bar.style.display = 'block';
       ph.style.display = 'none';
       updateBar();
+    } else {
+      img.style.display = 'none';
+      bar.style.display = 'none';
+      ph.style.display = 'block';
     }
   }
 
