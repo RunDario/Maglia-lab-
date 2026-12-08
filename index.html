@@ -57,6 +57,33 @@
     .form-group input { width: 100%; background: #141210; border: 1px solid var(--border); color: var(--text); border-radius: 8px; padding: 10px; font-size: 0.95rem; }
     .result-box { background: #2b2723; border-left: 4px solid var(--accent); padding: 12px; border-radius: 8px; margin-top: 10px; font-size: 0.95rem; }
 
+    /* Disegno dello sviluppo di tutte le righe */
+    .schema-legend { font-size: 0.78rem; color: var(--muted); margin-bottom: 8px; }
+    .schema-row { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 6px; padding: 6px; border-radius: 8px; }
+    .schema-row.current { background: #3d321c; outline: 1px solid #f4b400; }
+    .schema-num { flex: 0 0 34px; font-size: 0.78rem; font-weight: 800; color: var(--muted); padding-top: 2px; }
+    .schema-row.current .schema-num { color: #f4b400; }
+    .schema-cells { display: flex; flex-wrap: wrap; gap: 2px; flex: 1; }
+    .sq { width: 16px; height: 16px; border-radius: 3px; flex: 0 0 auto; }
+    .sq-p { background: var(--accent); }
+    .sq-v { background: transparent; border: 1px solid var(--border); }
+    .schema-text { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+
+    /* Pagina Lettura riga per riga, in grande (anche in orizzontale) */
+    .read-top { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .read-ferro { font-size: 2.6rem; font-weight: 900; line-height: 1; text-align: center; flex: 1; }
+    .read-desc { font-size: 2rem; font-weight: 800; line-height: 1.25; text-align: center; padding: 18px 10px; word-break: break-word; }
+    .read-spoken { font-size: 1.25rem; font-weight: 600; line-height: 1.4; text-align: center; color: var(--accent); padding: 0 10px 14px 10px; }
+    .read-visual { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px; }
+    .read-visual .sq { width: 28px; height: 28px; border-radius: 6px; }
+    .read-nav { display: flex; gap: 8px; margin-top: 12px; }
+    .read-nav .btn-main { font-size: 1.1rem; padding: 18px 8px; }
+    @media (orientation: landscape) {
+      .read-desc { font-size: 2.6rem; }
+      .read-ferro { font-size: 3.2rem; }
+      .read-visual .sq { width: 34px; height: 34px; }
+    }
+
     .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #1a1715; border-top: 1px solid var(--border); display: flex; height: 60px; z-index: 100; }
     .nav-item { flex: 1; background: none; border: none; color: var(--muted); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 600; cursor: pointer; gap: 3px; }
     .nav-item.active { color: var(--accent); }
@@ -131,6 +158,33 @@
           </div>
         </div>
       </div>
+
+      <!-- DISEGNO DELLO SVILUPPO DI TUTTE LE RIGHE -->
+      <div class="card">
+        <h3 style="margin:0 0 6px 0; font-size:1rem;">🧶 Disegno dello schema</h3>
+        <div class="schema-legend">⬛ Pieno &nbsp; ⬜ Vuoto &nbsp;·&nbsp; la riga che stai lavorando è evidenziata</div>
+        <div id="schemaDrawing"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB 4: LETTURA RIGA PER RIGA, IN GRANDE -->
+  <div id="tab-read" class="tab-content">
+    <div class="card">
+      <div class="read-top">
+        <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="goBackFromRead()">← Indietro</button>
+        <div class="read-ferro" id="readFerro">Ferro 0</div>
+        <button class="btn-sec" style="flex:0; white-space:nowrap;" onclick="speakCurrentRow()">🗣️ Rileggi</button>
+      </div>
+      <div style="text-align:center; font-size:0.8rem; color:var(--muted);" id="readProject">—</div>
+      <div style="text-align:center; font-size:0.8rem; color:var(--muted); margin-top:4px;">Ruota il telefono in orizzontale per vedere la riga ancora più in grande.</div>
+      <div class="read-desc" id="readDesc">Nessuna riga</div>
+      <div class="read-spoken" id="readSpoken"></div>
+      <div class="read-visual" id="readVisual"></div>
+      <div class="read-nav">
+        <button class="btn-main" onclick="addFerro(-1)">← − 1 ferro</button>
+        <button class="btn-main" onclick="addFerro(1)">+ 1 ferro →</button>
+      </div>
     </div>
   </div>
 
@@ -184,6 +238,10 @@
     <button class="nav-item active" onclick="switchTab('counter', this)">
       <span class="nav-icon">🔢</span>
       <span>Contagiri</span>
+    </button>
+    <button class="nav-item" onclick="switchTab('read', this)">
+      <span class="nav-icon">📖</span>
+      <span>Lettura</span>
     </button>
     <button class="nav-item" onclick="switchTab('calc', this)">
       <span class="nav-icon">📐</span>
@@ -303,6 +361,7 @@
     document.getElementById('tab-' + tabId).classList.add('active');
     btnEl.classList.add('active');
     if (tabId === 'calc') calcSample();
+    if (tabId === 'read') renderRead();
   }
 
   function addFerro(delta) {
@@ -324,6 +383,7 @@
       p.instructions[rowNum] = val;
       save();
       renderVisualBlocks(val);
+      renderSchemaDrawing();
     }
   }
 
@@ -402,6 +462,95 @@
       }
       container.appendChild(span);
     });
+  }
+
+  // Espande una riga come "3P 2V 3P" o "P V P" in un elenco di P / V
+  function parseRowCells(text) {
+    if (!text || !text.trim()) return [];
+    const cells = [];
+    text.trim().split(/[\s,;-]+/).forEach(tok => {
+      const upper = tok.toUpperCase();
+      const m = upper.match(/^(\d+)([PV])$/);
+      if (m) {
+        for (let i = 0; i < parseInt(m[1], 10); i++) cells.push(m[2]);
+      } else if (upper === 'P' || upper.includes('PIEN')) {
+        cells.push('P');
+      } else if (upper === 'V' || upper.includes('VUOT')) {
+        cells.push('V');
+      }
+    });
+    return cells;
+  }
+
+  function getSortedRowNumbers(p) {
+    return Object.keys(p.instructions || {}).map(Number).filter(n => n > 0).sort((a, b) => a - b);
+  }
+
+  // Disegno dello sviluppo di tutte le righe, sotto "Carica tutte le righe"
+  function renderSchemaDrawing() {
+    const container = document.getElementById('schemaDrawing');
+    if (!container) return;
+    container.innerHTML = '';
+    const p = getCurr();
+    const nums = getSortedRowNumbers(p);
+    if (!nums.length) {
+      container.innerHTML = '<span style="color:var(--muted); font-size:0.85rem;">Ancora nessuna riga. Usa “Carica tutte le righe” e salva: qui sotto apparirà subito il disegno di tutto lo schema.</span>';
+      return;
+    }
+    const currentRow = getEffectiveRowIndex(p);
+    nums.forEach(n => {
+      const text = p.instructions[n] || '';
+      const rowEl = document.createElement('div');
+      rowEl.className = 'schema-row' + (n === currentRow && p.ferro > 0 ? ' current' : '');
+      const numEl = document.createElement('div');
+      numEl.className = 'schema-num';
+      numEl.textContent = 'Ferro ' + n;
+      const wrapEl = document.createElement('div');
+      wrapEl.style.flex = '1';
+      const cellsEl = document.createElement('div');
+      cellsEl.className = 'schema-cells';
+      parseRowCells(text).forEach(c => {
+        const sq = document.createElement('span');
+        sq.className = 'sq ' + (c === 'P' ? 'sq-p' : 'sq-v');
+        cellsEl.appendChild(sq);
+      });
+      const textEl = document.createElement('div');
+      textEl.className = 'schema-text';
+      textEl.textContent = text;
+      wrapEl.appendChild(cellsEl);
+      wrapEl.appendChild(textEl);
+      rowEl.appendChild(numEl);
+      rowEl.appendChild(wrapEl);
+      container.appendChild(rowEl);
+    });
+  }
+
+  // Pagina Lettura: una riga alla volta, in grande, con Ferro avanti/indietro
+  function renderRead() {
+    const p = getCurr();
+    const rowNum = getEffectiveRowIndex(p);
+    const ferroEl = document.getElementById('readFerro');
+    const descEl = document.getElementById('readDesc');
+    const spokenEl = document.getElementById('readSpoken');
+    const visualEl = document.getElementById('readVisual');
+    const projEl = document.getElementById('readProject');
+    if (!ferroEl) return;
+    ferroEl.textContent = 'Ferro ' + p.ferro;
+    projEl.textContent = p.name + (p.ripeti > 0 && p.ferro > 0 ? ' · motivo riga ' + rowNum + ' di ' + p.ripeti : '');
+    const text = rowNum > 0 ? (p.instructions[rowNum] || '') : '';
+    descEl.textContent = text || (p.ferro === 0 ? 'Premi + 1 ferro per cominciare' : 'Nessuna descrizione per questo ferro');
+    spokenEl.textContent = text ? formatForSpeech(text) : '';
+    visualEl.innerHTML = '';
+    parseRowCells(text).forEach(c => {
+      const sq = document.createElement('span');
+      sq.className = 'sq ' + (c === 'P' ? 'sq-p' : 'sq-v');
+      visualEl.appendChild(sq);
+    });
+  }
+
+  function goBackFromRead() {
+    const btn = document.querySelector('.nav-item');
+    switchTab('counter', btn);
   }
 
   function setRipeti() {
@@ -525,6 +674,8 @@
     const currentText = rowNum > 0 ? (p.instructions[rowNum] || '') : '';
     document.getElementById('rowInstructionInput').value = currentText;
     renderVisualBlocks(currentText);
+    renderSchemaDrawing();
+    renderRead();
 
     const motifEl = document.getElementById('motifInfo');
     if (p.ripeti > 0 && p.ferro > 0) {
